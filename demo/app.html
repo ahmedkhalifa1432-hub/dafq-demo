@@ -514,7 +514,7 @@
   import { subState, usageOf, limitsOf, monthlyPrice, canAddContract, PLANS, ADDONS } from './subscription.js';
   import { dashboardStats, collectionPeriod, portfolio, addDays } from './dashboard.js';
   import { createData } from './data.js';
-  import { createOps, contractPayload, cairoDate, VOUCHER_ACCOUNTS, saleReturnMath, shareRows } from './ops.js';
+  import { createOps, contractPayload, cairoDate, VOUCHER_ACCOUNTS, saleReturnMath, shareRows, OpError } from './ops.js';
   import { loadSession, sessionOf } from './session.js';
   import { createHider, landing, TEMPLATES, applyTemplate, permsOf } from './access.js';
   import { createTeamScreens } from './team-ui.js';
@@ -1723,7 +1723,7 @@
           ${cancelled ? '<div class="info-banner warn-banner"><b>العقد ده ملغي.</b><small>مفيش تحصيل ولا صرف عليه، وسجلاته محفوظة.</small></div>' : ''}
           <div class="cd-actions">
             ${canNext ? `<button type="button" class="mx-btn p cd-nextb no-print" id="cd-next">تحصيل القسط اللي عليه الدور · ${money(nextRow.totalDue)}</button>` : ''}
-            ${admin2 ? tool('cd-postpone', 'تأجيل المواعيد') + tool('cd-move', 'ترحيل قسط للآخر') + (canRoll ? tool('cd-roll', 'ترحيل الباقي للي بعده') : '') + tool('cd-split', 'إعادة توزيع الأقساط') + tool('cd-discount', 'خصم سداد مبكر') : ''}
+            ${admin2 ? tool('cd-postpone', 'تأجيل المواعيد') + tool('cd-move', 'ترحيل قسط للآخر') + (canRoll ? tool('cd-roll', 'ترحيل الباقي للي بعده') : '') + tool('cd-split', 'إعادة توزيع الأقساط') + tool('cd-settle', 'سداد مبكر') : ''}
             ${tool('cd-legal', 'شؤون قانونية')}
             ${canCancel ? tool('cancel-contract', 'إلغاء العقد', 'r danger') : ''}
           </div>
@@ -1767,7 +1767,7 @@
     });
     viewEl.querySelectorAll('tr[data-inst]').forEach(tr => tr.onclick = (e) => { if (!e.target.closest('a,button')) tr.classList.toggle('open'); });
     viewEl.querySelector('[data-back]').onclick = () => renderContractsIndex();
-    document.getElementById('cd-more').onclick = () => menuOf('إجراءات', ['cd-postpone', 'cd-move', 'cd-roll', 'cd-split', 'cd-discount', 'edit-contract', 'cd-legal', 'cancel-contract'].map(id => document.getElementById(id)));
+    document.getElementById('cd-more').onclick = () => menuOf('إجراءات', ['cd-postpone', 'cd-move', 'cd-roll', 'cd-split', 'cd-settle', 'edit-contract', 'cd-legal', 'cancel-contract'].map(id => document.getElementById(id)));
 
     const on = (id, fn) => { const el = document.getElementById(id); if (el) el.onclick = fn; };
     on('cd-client', () => { setPage('customers.list'); renderClients({ openId: c.clientId }); });
@@ -1788,10 +1788,95 @@
     document.getElementById('back-contracts').onclick = () => renderContractsIndex();
     document.getElementById('print-contract').onclick = () => printMenu(c, cl, sm, contractId);
     const redo = () => renderContractDetails(contractId);
-    const discountBtn = document.getElementById('cd-discount');
-    if (discountBtn) discountBtn.onclick = () => contractTool('خصم سداد مبكر', `<p class="muted">الخصم من الفوايد المتبقية (${fmt(c.balance.interestDue)} ج.م) وبيتشال من آخر الأقساط. مفيش فلوس بتتحرك، وبعده حصّل الباقي عادي.</p>`,
-      `<label>مبلغ الخصم (ج.م)<input id="ct-value" type="number" min="0" step="0.01" value="${c.balance.interestDue / 100}"></label>`,
-      (v, why) => ops.settleDiscount(contractId, Math.round(Number(v || 0) * 100), why), redo);
+    // ===== سداد مبكر وقفل العقد: يحسب الخصم والمطلوب، ويحصّل ويقفل في خطوة واحدة =====
+    const settleBtn = document.getElementById('cd-settle');
+    if (settleBtn) settleBtn.onclick = async () => {
+      const b = c.balance, principal = b.principalDue, interest = b.interestDue, fines = sm.fines;
+      if (principal <= 0 && interest <= 0) { tell('العقد مفيهوش متبقي.'); return; }
+      const accounts = await cashAccounts();
+      const row = (l, v, cls = '') => `<div class="es-row ${cls}"><span>${l}</span><b>${v}</b></div>`;
+      const m = popup('سداد مبكر وقفل العقد', box('', `
+        <div class="pf-card" style="background:var(--panel);margin-bottom:14px">
+          <b>عقد ${shortId(contractId)} · ${hx(c.customerName)} · ${hx(c.device)}</b>
+          <p class="muted" style="margin:6px 0 12px">${sm.count} قسط · اتدفع منهم ${sm.rows.filter(r => r.status === 'paid').length}${sm.overdueCount ? ` · <span class="mx-red">${sm.overdueCount} قسط متأخر</span>` : ''}</p>
+          <div class="es-rows">
+            ${row('الباقي بالورق', fmt(principal + interest))}
+            ${row('منه ثمن البضاعة', fmt(principal), 'es-sub')}
+            ${row('منه فايدة لسه ما جاش ميعادها', fmt(interest), 'es-sub')}
+            ${row('غرامات مستحقة', `<span class="${fines ? 'mx-red' : ''}">${fmt(fines)}</span>`)}
+          </div>
+        </div>
+        <form class="card-form" novalidate>
+          <label style="display:block">الخصم من الفايدة</label>
+          <div class="seg3" data-mode>
+            <button type="button" data-m="all" class="on">كل الفايدة</button>
+            <button type="button" data-m="half">نصها</button>
+            <button type="button" data-m="custom">مبلغ أحدده</button>
+          </div>
+          <label hidden data-custom>مبلغ الخصم (ج.م)<input type="number" min="0" step="0.01" data-disc value="${(interest / 100).toFixed(2)}"></label>
+          <div class="es-rows">
+            ${row('خصم سداد مبكر', '<span data-show-disc></span>', 'off')}
+            ${fines ? `<div class="es-row"><span><label class="es-chk"><input type="checkbox" data-waive> سامحه في الغرامات</label></span><b>${fmt(fines)}</b></div>` : ''}
+          </div>
+          <div class="es-total"><span data-total-label>المطلوب دلوقتي</span><b data-total></b></div>
+          <label class="es-chk" style="margin-top:12px"><input type="checkbox" data-only> اخصم بس من غير تحصيل دلوقتي</label>
+          <div class="grid" data-pay>
+            <label>الخزنة<select data-acc><option value="">— اختار —</option>${accountOptions(accounts.filter(a => a.type !== 'bank'))}</select></label>
+            <label>السبب<input data-why value="سداد مبكر" placeholder="اكتب السبب"></label>
+          </div>
+          <div class="actions"><button class="btn-primary" type="submit" data-go></button><small class="muted" data-msg></small></div>
+          <p class="es-note">الفايدة اللي لسه ما جاش ميعادها بتتلغي، والأقساط الباقية بتتقفل. الغرامة مش فايدة، فهي مبتتخصمش لوحدها.</p>
+        </form>`));
+      const q = (s) => m.querySelector(s);
+      let mode = 'all';
+      const discOf = () => {
+        if (mode === 'all') return interest;
+        if (mode === 'half') return Math.floor(interest / 2);
+        return Math.min(interest, Math.max(0, Math.round(Number(q('[data-disc]').value || 0) * 100)));
+      };
+      const paint = () => {
+        const d = discOf(), waived = q('[data-waive]')?.checked, only = q('[data-only]').checked;
+        const due = principal + interest - d + (waived ? 0 : fines);
+        q('[data-show-disc]').textContent = `− ${fmt(d)}`;
+        q('[data-total-label]').textContent = only ? 'الباقي بعد الخصم' : 'المطلوب دلوقتي';
+        q('[data-total]').textContent = `${fmt(due)} ج.م`;
+        q('[data-pay]').hidden = only;
+        q('[data-go]').textContent = only ? `سجّل الخصم ${fmt(d)}` : `حصّل ${fmt(due)} واقفل العقد`;
+        q('[data-go]').disabled = only && d <= 0;
+        q('[data-custom]').hidden = mode !== 'custom';
+      };
+      m.querySelectorAll('[data-m]').forEach((btn) => { btn.onclick = () => {
+        mode = btn.dataset.m;
+        m.querySelectorAll('[data-m]').forEach((x) => x.classList.toggle('on', x === btn));
+        paint();
+      }; });
+      m.querySelectorAll('[data-disc],[data-waive],[data-only]').forEach((el) => { el.oninput = paint; el.onchange = paint; });
+      paint();
+      q('form').onsubmit = async (ev) => {
+        ev.preventDefault();
+        const go = q('[data-go]'), msg = q('[data-msg]');
+        const d = discOf(), only = q('[data-only]').checked, waived = q('[data-waive]')?.checked;
+        const acc = q('[data-acc]') ? q('[data-acc]').value : '';
+        const why = (q('[data-why]')?.value || '').trim() || 'سداد مبكر';
+        if (!only && !acc) { msg.textContent = 'اختار الخزنة'; return; }
+        go.disabled = true; msg.textContent = 'جاري التنفيذ...';
+        try {
+          if (d > 0) await ops.settleDiscount(contractId, d, why);
+          if (!only) {
+            const left = principal + interest - d;
+            const next = (await repo.all('installments')).filter(i => i.contractId === contractId && i.status !== 'paid').sort((a, x) => a.number - x.number)[0];
+            if (left > 0 || (!waived && fines > 0)) {
+              if (!next) throw new OpError('مفيش أقساط مفتوحة على العقد');
+              await ops.collectSpread({ installmentId: next.id, amount: left, fine: waived ? 0 : fines, accountId: acc, note: why });
+            }
+          }
+          m.remove(); redo();
+        } catch (err) {
+          go.disabled = false;
+          msg.textContent = err.constructor.name === 'OpError' ? err.message : 'مش قادر أنفذ العملية دلوقتي';
+        }
+      };
+    };
     const postponeBtn = document.getElementById('cd-postpone');
     if (postponeBtn) postponeBtn.onclick = () => contractTool('تأجيل المواعيد', '<p class="muted">القسط الحالي وكل اللي بعده بيتأجلوا بنفس العدد. المبالغ مبتتغيرش.</p>',
       '<label>عدد الشهور<input id="ct-value" type="number" min="1" max="12" step="1" value="1"></label>',
@@ -3428,7 +3513,7 @@
     openContract: (id) => { openPage('sales.invoices'); renderContractDetails(id); },
     settle: async (id) => {
       setPage('sales.invoices'); await renderContractDetails(id);
-      const btn = document.getElementById('cd-discount');
+      const btn = document.getElementById('cd-settle');
       if (btn) btn.click(); else tell('العقد ده مفيهوش فوايد متبقية تتخصم منها. تقدر تعيد توزيع الأقساط من هنا.');
     } })).render(preId);
 
