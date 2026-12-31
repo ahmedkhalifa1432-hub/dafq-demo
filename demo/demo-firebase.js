@@ -55,14 +55,23 @@ export const reauthenticateWithCredential = async (u, c) => {
 
 // ===== قاعدة البيانات =====
 const clone = (x) => JSON.parse(JSON.stringify(x));
+const coOf = (k) => (/^companies\/([^/]+)/.exec(k) || [])[1];
 function load() {
   const raw = localStorage.getItem(KEY);
   // نسخة تجربة جديدة؟ نبدأ من بياناتها، عشان بيانات قديمة الشكل ما تكسرش الدخول
   if (raw && localStorage.getItem(VER) === SEED_VERSION) return JSON.parse(raw);
   const db = clone(SEED);
+  // بس بنحافظ على الشركات اللي المستخدم عملها بنفسه من لوحة المالك، وحساباتها
+  try {
+    const old = raw ? JSON.parse(raw) : {};
+    const seeded = new Set(Object.keys(SEED).map(coOf).filter(Boolean));
+    const mine = new Set(Object.keys(old).map(coOf).filter((c) => c && !seeded.has(c)));
+    for (const [k, v] of Object.entries(old)) {
+      if (mine.has(coOf(k)) || (k.startsWith('userIndex/') && mine.has(v?.companyId))) db[k] = v;
+    }
+  } catch { /* بيانات قديمة شكلها غريب: نبدأ من الأول */ }
   save(db);
   localStorage.setItem(VER, SEED_VERSION);
-  for (const k of ['dafq-demo-accounts', 'dafq-demo-passwords']) localStorage.removeItem(k);
   sessionStorage.removeItem(AUTH); localStorage.removeItem(AUTH);
   return db;
 }
