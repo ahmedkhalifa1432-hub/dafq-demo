@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لوحة المالك · دفق</title>
+<link rel="icon" href="icon-32.png">
+<link rel="stylesheet" href="dafq-tokens.css">
+<link rel="stylesheet" href="owner.css">
+</head>
+<body>
+<script>
+  try {
+    var t = localStorage.getItem('sky-theme');
+    document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  } catch (e) { document.documentElement.dataset.theme = 'light'; }
+</script>
+<div id="root"><p style="padding:24px">جاري التحميل...</p></div>
+<script type="module" src="owner.js"></script>
+</body>
+</html>

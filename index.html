@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دفق DAFQ — برنامج أقساط وحسابات عربي</title>
+<meta name="description" content="دفق: العملاء والعقود والأقساط والخزينة والمخازن في برنامج عربي واحد، على الكمبيوتر والموبايل. تجربة 14 يوم من غير دفع.">
+<meta property="og:title" content="دفق DAFQ — أقساطك كلها ماشية بدفق">
+<meta property="og:description" content="العملاء والعقود والأقساط والخزينة والمخازن في برنامج عربي واحد.">
+<meta property="og:type" content="website">
+<link rel="icon" href="img/dafq-logo.png">
+
+<style>@font-face{font-family:Almarai;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/almarai-arabic-400-normal.woff2) format('woff2')}@font-face{font-family:Almarai;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/almarai-latin-400-normal.woff2) format('woff2')}@font-face{font-family:Almarai;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/almarai-arabic-700-normal.woff2) format('woff2')}@font-face{font-family:Almarai;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/almarai-latin-700-normal.woff2) format('woff2')}@font-face{font-family:Almarai;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/almarai-arabic-800-normal.woff2) format('woff2')}@font-face{font-family:Almarai;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/almarai-latin-800-normal.woff2) format('woff2')}</style>
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}
+html{scroll-behavior:smooth}
+:root{color-scheme:light dark}
+.dq{--bg:#f5f8fd;--surface:#fff;--text:#14213d;--muted:#52627f;--line:#dbe5f3;--soft:#eaf2fc;--link:#066acd;--btn:#09265f;font-family:Almarai,system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:clip;position:relative;min-height:100vh}
+.dq.dark{--bg:#0a1224;--surface:#111c36;--text:#e9effb;--muted:#a5b4d2;--line:#243457;--soft:#162a4f;--link:#62adf8;--btn:#1d5fb8}
+.dq svg{flex:none}.wrap{max-width:1120px;margin:0 auto;padding:0 20px}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:800;background:var(--btn);color:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px -14px #087bee}.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.lg-d,.dark .lg-l{display:none}.dark .lg-d{display:block}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.flow path{fill:none;stroke:#087bee;stroke-width:2;stroke-dasharray:14 18;animation:flow 6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-320}}
+.up{animation:up .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.float{animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-12px)}}
+.float2{animation:float 5s ease-in-out 1s infinite}
+.bar{transform-origin:bottom;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both,breathe 4s ease-in-out 1.5s infinite}
+@keyframes grow{from{transform:scaleY(.05)}}@keyframes breathe{50%{filter:brightness(1.18)}}
+.pop{animation:pop .5s cubic-bezier(.2,1.4,.4,1) both}@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.92)}}
+.dot{width:8px;height:8px;border-radius:9px;background:#16a36a;animation:ping 1.8s infinite}@keyframes ping{0%{box-shadow:0 0 0 0 rgba(22,163,106,.55)}100%{box-shadow:0 0 0 10px rgba(22,163,106,0)}}
+.marq{display:flex;gap:12px;width:max-content;animation:marq 28s linear infinite;direction:ltr}@keyframes marq{to{transform:translateX(-50%)}}
+.feat{transition:transform .25s,border-color .25s}.feat:hover{transform:translateY(-6px);border-color:#087bee}.feat:hover .fi{transform:rotate(-8deg) scale(1.1)}.fi{transition:transform .25s}
+.burger{display:none;width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;place-items:center}
+.mmenu{display:none}.mmenu a{display:block;padding:14px 12px;font-weight:800;border-radius:10px}.mmenu a:hover{background:var(--soft)}
+.fld{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:14px}.fld input{min-height:48px;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);padding:0 14px;font:inherit;font-size:16px}
+.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+@media (max-width:860px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}.navlinks{display:none !important}.burger{display:grid}.mmenu{display:block}h1{font-size:36px !important}h2{font-size:26px !important}}
+.win{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 40px 70px -40px rgba(9,38,95,.6)}
+.winbar{display:flex;gap:6px;padding:10px 14px;direction:ltr;border-bottom:1px solid var(--line)}.winbar i{width:10px;height:10px;border-radius:9px;background:var(--line)}
+.win img,.phone img{display:block;width:100%;height:auto}
+.win img{aspect-ratio:1280/800}.phone img{aspect-ratio:390/780;border-radius:24px}
+.phone{background:#0b1220;border:1px solid #33415f;border-radius:32px;padding:8px;box-shadow:0 30px 60px -26px rgba(0,0,0,.6);box-sizing:border-box}
+.stage{position:relative;padding:0 0 36px 40px}.stage .over{position:absolute;left:0;bottom:0;width:21%}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:26px}
+.tab{position:relative;overflow:hidden;min-height:48px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:transform .2s}
+.tab:hover{transform:translateY(-2px)}.tab[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:#fff}
+.tab i{position:absolute;bottom:0;right:0;height:4px;width:100%;background:#3bd28f;transform-origin:right;animation:prog 5s linear both}
+@keyframes prog{from{transform:scaleX(0)}}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:36px;align-items:center}
+.swap{animation:swap .6s cubic-bezier(.2,.8,.2,1) both}@keyframes swap{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@media (max-width:860px){.show{grid-template-columns:minmax(0,1fr)}.show .win,.stage .win{display:none}.stage{padding:0;display:flex;justify-content:center}.stage .over{position:static;width:min(270px,82%)}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.tab{padding:0 6px;font-size:14px}}
+.dq{--bg:#f4f8fe;--surface:#fff;--text:#0e1b38;--muted:#4f6080;--line:#d8e4f5;--soft:#e9f1fd;--link:#0a66cc;--btn:#0b3a8f;--hero:radial-gradient(70% 55% at 50% 0%,#d7e8ff 0,#f4f8fe 70%);--g:linear-gradient(90deg,#0b3a8f,#087bee 55%,#16a6c9)}
+.dq.dark{--bg:#050b18;--surface:#0c1730;--text:#eef4ff;--muted:#9fb1d3;--line:#1d2f55;--soft:#11224a;--link:#70b4ff;--btn:#1f6fe0;--hero:radial-gradient(70% 55% at 50% 0%,#0f2a5c 0,#050b18 72%);--g:linear-gradient(90deg,#8fc4ff,#3f9bff 50%,#37d6c4)}
+.sec{padding-top:56px;padding-bottom:24px}.sec h2{margin:0;font-size:36px;line-height:1.45}.center{text-align:center}.sub{color:var(--muted);margin:8px 0 34px}
+.bighero{background:var(--hero);position:relative;padding-top:26px}
+.pill{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 6px 6px 6px;padding-inline-start:16px;font-weight:700;font-size:14px}
+.pill a{background:var(--btn);color:#fff;border-radius:99px;padding:8px 14px}
+.dq h1{margin:20px 0 14px;font-size:72px;line-height:1.3;font-weight:800}
+.grad{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;padding-bottom:6px}
+.trust{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:22px;border:1px solid var(--line);border-radius:99px;padding:12px 22px;font-size:14px;font-weight:700;background:var(--surface)}
+.trust span{display:inline-flex;gap:8px;align-items:center}.trust svg{width:18px;height:18px;color:#21b573}
+.product{position:relative;max-width:1000px;margin:48px auto 0;padding:0 20px 30px;perspective:1800px}
+.product .win{transform:rotateX(7deg);transform-origin:bottom;border-color:var(--line);box-shadow:0 50px 100px -40px rgba(8,80,200,.55)}
+.product .phone{position:absolute;left:0;bottom:0;width:210px}
+.bubble{position:absolute;display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 22px 44px -20px rgba(3,15,45,.6);z-index:3;text-align:right}
+.bubble b{display:block;font-size:14px}.bubble small{color:var(--muted);font-size:12px}.bubble .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:#fff}
+.spot{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:44px;align-items:center;border:1px solid var(--line);border-radius:28px;padding:44px;background:radial-gradient(90% 120% at 0% 0%,color-mix(in srgb,var(--tone) 13%,var(--surface)),var(--surface) 62%)}
+.spot.flip .words{order:2}.spot.flip .vis{order:1}
+.tag{display:inline-block;font-weight:800;font-size:14px;margin-bottom:10px}.words p{color:var(--muted);line-height:1.9;margin:12px 0 0}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.mini{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:6px}.mini>span:last-child{font-size:13px;color:var(--muted);line-height:1.7}.mini b{font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chips span{border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:700}
+.vis{position:relative;display:flex;justify-content:center;min-height:200px}.vis>.phone{width:265px}
+.vis .pw{width:100%;align-self:center}.vis .pm{position:absolute;width:128px;left:-14px;bottom:-22px}
+.chat{border-radius:24px;overflow:hidden;background:#eef1ec;color:#14213d;min-height:470px}
+.chead{background:#0c7a58;color:#fff;display:flex;gap:10px;align-items:center;padding:16px}.chead small{display:block;font-size:11px;opacity:.85}.av{width:38px;height:38px;border-radius:50%;background:#fff;color:#0c7a58;display:grid;place-items:center;font-weight:800}
+.cbody{padding:14px;display:flex;flex-direction:column;gap:10px}.day{align-self:center;background:#fff;border-radius:8px;font-size:11px;padding:4px 10px}
+.msg{background:#fff;border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.8;max-width:88%}.msg small{display:block;color:#6b7280;font-size:10px}.msg.in{align-self:flex-end;background:#d9f7c8}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.steps .line{position:absolute;top:26px;left:0;width:100%;height:60px;opacity:.6}
+.step{position:relative;padding:22px}.step h3{margin:16px 0 8px}.step p{margin:0;color:var(--muted);line-height:1.8;font-size:14px}
+.num{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#fff;font-weight:800;font-size:19px}
+.wafab{position:fixed;left:16px;bottom:16px;z-index:10;border:0;cursor:pointer;display:inline-flex;gap:8px;align-items:center;background:#16794c;color:#fff;border-radius:99px;min-height:52px;padding:0 20px;font:800 15px Almarai,system-ui,sans-serif;box-shadow:0 14px 30px -12px rgba(0,0,0,.5)}
+@media (max-width:860px){.dq h1{font-size:40px}.sec h2{font-size:27px}.spot{grid-template-columns:minmax(0,1fr);padding:22px 16px;gap:30px}.spot.flip .words{order:0}.spot.flip .vis{order:1}.minis{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .steps{grid-template-columns:minmax(0,1fr)}.steps .line{display:none}.product{padding:0 16px 20px;display:flex;justify-content:center;margin-top:34px}.product .win{display:none}.product .phone{position:static;width:min(270px,82%)}.product .bubble{display:none}.trust{border-radius:20px}.vis .bubble{display:none}.vis .pw{display:none}.vis .pm{position:static;width:265px}.wafab{padding:0 16px}}
+.phone{--screen:#fff;--ink:#0e1b38;--bars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='12' viewBox='0 0 52 12'%3E%3Cg fill='%230e1b38'%3E%3Crect x='0' y='8' width='3' height='4' rx='1'/%3E%3Crect x='5' y='5' width='3' height='7' rx='1'/%3E%3Crect x='10' y='2' width='3' height='10' rx='1'/%3E%3Crect x='24' y='1' width='23' height='10' rx='3' opacity='.35'/%3E%3Crect x='26' y='3' width='17' height='6' rx='1.5'/%3E%3Crect x='48' y='4' width='2' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E");position:relative;background:var(--screen);border:7px solid #07090f;border-radius:44px;padding:36px 0 14px;box-sizing:border-box;box-shadow:0 0 0 2px #7c879c,0 0 0 3px #2b3347,0 40px 70px -28px rgba(2,10,35,.65),0 12px 24px -12px rgba(2,10,35,.45)}
+.phone::before{content:'9:41';position:absolute;top:0;left:0;right:0;height:36px;line-height:38px;padding-left:24px;direction:ltr;text-align:left;font:800 12px Almarai,system-ui,sans-serif;color:var(--ink);background:var(--bars) right 18px center no-repeat}
+.phone::after{content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);width:30%;height:20px;border-radius:99px;background:#05070c}
+.phone img{border-radius:0}
+.dark .phone{--screen:#111c36;--ink:#fff;--bars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='12' viewBox='0 0 52 12'%3E%3Cg fill='white'%3E%3Crect x='0' y='8' width='3' height='4' rx='1'/%3E%3Crect x='5' y='5' width='3' height='7' rx='1'/%3E%3Crect x='10' y='2' width='3' height='10' rx='1'/%3E%3Crect x='24' y='1' width='23' height='10' rx='3' opacity='.35'/%3E%3Crect x='26' y='3' width='17' height='6' rx='1.5'/%3E%3Crect x='48' y='4' width='2' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E")}
+.dq .phone.lite{--screen:#f4f7fc;--ink:#0e1b38;--bars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='12' viewBox='0 0 52 12'%3E%3Cg fill='%230e1b38'%3E%3Crect x='0' y='8' width='3' height='4' rx='1'/%3E%3Crect x='5' y='5' width='3' height='7' rx='1'/%3E%3Crect x='10' y='2' width='3' height='10' rx='1'/%3E%3Crect x='24' y='1' width='23' height='10' rx='3' opacity='.35'/%3E%3Crect x='26' y='3' width='17' height='6' rx='1.5'/%3E%3Crect x='48' y='4' width='2' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E")}
+.dq .phone.chatp{--screen:#0c7a58;--ink:#fff;--bars:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='12' viewBox='0 0 52 12'%3E%3Cg fill='white'%3E%3Crect x='0' y='8' width='3' height='4' rx='1'/%3E%3Crect x='5' y='5' width='3' height='7' rx='1'/%3E%3Crect x='10' y='2' width='3' height='10' rx='1'/%3E%3Crect x='24' y='1' width='23' height='10' rx='3' opacity='.35'/%3E%3Crect x='26' y='3' width='17' height='6' rx='1.5'/%3E%3Crect x='48' y='4' width='2' height='4' rx='1'/%3E%3C/g%3E%3C/svg%3E");padding-bottom:0;overflow:hidden}
+.chatp .chat{border-radius:0 0 36px 36px}
+.stage{padding:0 0 44px 70px}.stage .over{width:27%;border-width:5px;border-radius:30px;padding:24px 0 8px}.stage .over::before{height:24px;line-height:26px;font-size:9px;padding-left:13px;background-size:36px;background-position:right 10px center}.stage .over::after{top:5px;height:13px}
+.product .phone{width:240px}
+@media (max-width:860px){.product .phone,.stage .over{position:relative}.stage{padding:0}.stage .over{width:min(280px,84%);border-width:7px;border-radius:44px;padding:36px 0 14px}.stage .over::before{height:36px;line-height:38px;font-size:12px;padding-left:24px;background-size:auto;background-position:right 18px center}.stage .over::after{top:8px;height:20px}.product .phone{width:min(280px,84%)}}
+@media (prefers-reduced-motion:reduce){.dq *{animation:none !important;transition:none !important}}
+</style>
+<style>
+.themebtn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center;flex:none}
+@media (max-width:860px){.themebtn{display:none}}
+</style>
+</head>
+<body>
+<template id="t">
+<div class="dq {{theme}}" dir="rtl">
+  <header class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:18px;padding-bottom:18px">
+    <img class="lg-l" src="img/dafq-logo.png" alt="دفق DAFQ" style="width:120px">
+    <img class="lg-d" src="img/dafq-logo-dark.png" alt="دفق DAFQ" style="width:120px">
+    <nav class="navlinks" style="display:flex;gap:26px;font-weight:700;color:var(--muted)"><a href="#inside">من جوه</a><a href="#whatsapp">الواتساب</a><a href="#link">رابط العميل</a><a href="#partners">الشركاء</a><a href="#plans">الأسعار</a></nav>
+    <div style="display:flex;gap:8px;align-items:center"><button type="button" class="themebtn" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg></button><button type="button" onClick="{{openSignup}}" class="btn" style="border:0;font-family:inherit;font-size:inherit;cursor:pointer">ابدأ مجانًا</button>
+      <button type="button" class="burger" onClick="{{toggleMenu}}" aria-label="القائمة" aria-expandedata-d="{{menu}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button></div>
+  </header>
+
+  <sc-if value="{{menu}}" hint-placeholder-val="{{false}}">
+  <nav class="card pop mmenu" style="margin:0 20px 8px;padding:8px;position:relative;z-index:5"><a href="#inside" onClick="{{closeMenu}}">من جوه</a><a href="#whatsapp" onClick="{{closeMenu}}">الواتساب</a><a href="#link" onClick="{{closeMenu}}">رابط العميل</a><a href="#partners" onClick="{{closeMenu}}">الشركاء</a><a href="#plans" onClick="{{closeMenu}}">الأسعار</a></nav>
+  </sc-if>
+
+  <div class="bighero">
+    <section class="wrap center" style="position:relative">
+      <span class="pill up">جديد: رابط خاص يشوف منه العميل أقساطه <a href="#link">شوفه</a></span>
+      <h1 class="up" style="animation-delay:.08s">أقساطك كلها<span class="grad">ماشية بدفق</span></h1>
+      <p class="up" style="margin:0 auto;max-width:620px;font-size:19px;line-height:2;color:var(--muted);animation-delay:.16s">العملاء والعقود والأقساط والخزينة والمخزون في برنامج عربي واحد، على الكمبيوتر والموبايل.</p>
+      <div class="up" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:26px;animation-delay:.24s"><button type="button" onClick="{{openSignup}}" class="btn" style="border:0;font-family:inherit;font-size:17px;cursor:pointer;min-height:56px;padding:0 34px">ابدأ مجانًا</button><a class="btn ghost" href="#inside" style="min-height:56px">شوفه من جوه</a></div>
+      <div><div class="trust"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>تجربة 14 يوم من غير دفع</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>صلاحيات لكل موظف</span><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>عربي بالكامل</span></div></div>
+    </section>
+    <div class="product">
+      <div class="win"><div class="winbar" aria-hidden="true"><i></i><i></i><i></i></div><img data-src="{{heroDesk}}" alt="الشاشة الرئيسية في دفق"></div>
+      <div class="phone float"><img data-src="{{heroMob}}" alt="متابعة الأقساط على الموبايل"></div>
+      <sc-for list="{{toasts}}" as="t" hint-placeholder-count="1"><div class="bubble pop" style="top:70px;right:-14px"><span class="ic" style="background:#16a36a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span><span><b>{{t.title}}</b><small>{{t.sub}}</small></span></div></sc-for>
+      <div class="bubble float2" style="bottom:64px;right:-14px"><span class="ic" style="background:#d9534f"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 17v.01M12 3l10 18H2z"></path></svg></span><span><b>متأخر 12 يوم</b><small>سعيد عبد الله · 1,139 ج.م</small></span></div>
+    </div>
+  </div>
+
+  <div style="overflow:hidden;direction:ltr;background:#09265f;color:#fff;padding:14px 0">
+    <div class="marq" aria-label="عقود، أقساط، تحصيل، واتساب، مخازن، حسابات، تقارير، صلاحيات">
+      <sc-for list="{{marq}}" as="m" hint-placeholder-count="8"><span dir="rtl" style="display:inline-flex;align-items:center;gap:12px;font-weight:800;white-space:nowrap;padding:0 12px">{{m}}<span style="width:6px;height:6px;border-radius:9px;background:#3b97f5"></span></span></sc-for>
+    </div>
+  </div>
+
+  <section id="inside" class="wrap" style="padding-top:72px;padding-bottom:8px">
+    <h2 style="margin:0 0 8px;font-size:34px;text-align:center">شوف دفق من جوه</h2>
+    <p style="margin:0 0 24px;text-align:center;color:var(--muted)">صور حقيقية من البرنامج ببيانات تجريبية</p>
+    <div class="tabs" role="group" aria-label="شاشات البرنامج">
+      <sc-for list="{{tabs}}" as="tb" hint-placeholder-count="6"><button type="button" class="tab" aria-pressedata-d="{{tb.on}}" onClick="{{tb.pick}}">{{tb.label}}<sc-if value="{{tb.timer}}" hint-placeholder-val="{{false}}"><i></i></sc-if></button></sc-for>
+    </div>
+    <div class="show">
+      <sc-for list="{{cur}}" as="c" hint-placeholder-count="1">
+        <div class="swap" style="display:flex;flex-direction:column;gap:14px">
+          <h3 style="margin:0;font-size:26px;line-height:1.5">{{c.title}}</h3>
+          <p style="margin:0;color:var(--muted);line-height:1.9">{{c.text}}</p>
+          <sc-for list="{{c.points}}" as="pt" hint-placeholder-count="3"><div style="display:flex;gap:10px;align-items:center;font-weight:700"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16a36a" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>{{pt}}</span></div></sc-for>
+          <button type="button" onClick="{{openSignup}}" class="btn" style="border:0;font-family:inherit;font-size:16px;cursor:pointer;align-self:flex-start;margin-top:6px">جرّبها بنفسك</button>
+        </div>
+      </sc-for>
+      <sc-for list="{{cur}}" as="c" hint-placeholder-count="1">
+        <div class="stage swap">
+          <div class="win"><div class="winbar" aria-hidden="true"><i></i><i></i><i></i></div><img data-src="{{c.desk}}" alt="{{c.alt}}"></div>
+          <div class="phone over"><img data-src="{{c.mob}}" alt="{{c.alt}}"></div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="whatsapp" class="wrap sec"><div class="spot" style="--tone:#2fbf7a"><div class="words"><span class="tag" style="color:#2fbf7a">تذكير الواتساب</span><h2>ذكّر العميل بقسطه من غير ما تكتب حرف</h2><p>دفق بيجهّز الرسالة باسم العميل والمبلغ والميعاد ورابط حسابه، وانت تدوس إرسال من واتساب.</p><div class="minis"><div class="mini"><span class="ic" style="color:#2fbf7a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM8 2v4M16 2v4M5 10h14"></path></svg></span><b>من سطر المتأخر</b><span>زرار واتساب جنب كل قسط.</span></div><div class="mini"><span class="ic" style="color:#2fbf7a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"></path></svg></span><b>نص بصيغتك</b><span>عدّل الرسالة من الإعدادات.</span></div><div class="mini"><span class="ic" style="color:#2fbf7a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"></path></svg></span><b>فيها رابط حسابه</b><span>يشوف اللي عليه بنفسه.</span></div><div class="mini"><span class="ic" style="color:#2fbf7a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18"></path></svg></span><b>وعد الدفع</b><span>سجّل ميعاده وتابعه.</span></div></div><div class="chips"><span>من غير تكلفة رسايل</span><span>من رقمك انت</span></div></div><div class="vis"><div class="phone chatp"><div class="chat">
+ <div class="chead"><span class="av">ن</span><span><b>معرض النور</b><small>واتساب</small></span></div>
+ <div class="cbody"><span class="day">النهارده</span>
+  <div class="msg pop">السلام عليكم محمود، بنفكرك إن قسطك 1,702 ج.م ميعاده 29 ديسمبر.<br><span style="color:#0b63c5">dafq/share#t=••••••</span><small>10:00 ص</small></div>
+  <div class="msg in pop" style="animation-delay:.5s">تمام، هعدي النهارده العصر.<small>10:12 ص</small></div>
+ </div></div></div>
+ <div class="bubble float2" style="top:26px;left:0"><span class="ic" style="background:#1fa463"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg></span><span><b>الرسالة جاهزة</b><small>باسم العميل ومبلغه</small></span></div></div></div></section>
+  <section id="link" class="wrap sec"><div class="spot flip" style="--tone:#4ea1ff"><div class="words"><span class="tag" style="color:#4ea1ff">رابط العميل</span><h2>العميل يعرف عليه كام من غير ما يتصل بيك</h2><p>رابط خاص بيه يفتح من الموبايل، من غير تطبيق ولا كلمة سر.</p><div class="minis"><div class="mini"><span class="ic" style="color:#4ea1ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v12H3zM3 7l3-3h12l3 3"></path></svg></span><b>المدفوع والمتبقي</b><span>وشريط سداد واضح.</span></div><div class="mini"><span class="ic" style="color:#4ea1ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"></path></svg></span><b>كل الأقساط</b><span>بمواعيدها وحالة كل قسط.</span></div><div class="mini"><span class="ic" style="color:#4ea1ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"></path></svg></span><b>بيتحدّث مع التحصيل</b><span>أول ما تحصّل يتغير عنده.</span></div><div class="mini"><span class="ic" style="color:#4ea1ff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"></path></svg></span><b>خاص بيه وحده</b><span>والمدير يقدر يلغيه.</span></div></div><div class="chips"><span>بلا تطبيق</span><span>بلا تسجيل دخول</span></div></div><div class="vis"><div class="phone lite"><img data-src="{{share}}" alt="كشف حساب العميل من الرابط الخاص"></div>
+ <div class="bubble float2" style="bottom:70px;right:0"><span class="ic" style="background:#1f6fe0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1"></path></svg></span><span><b>ابعت الرابط</b><small>من سطر العميل</small></span></div></div></div></section>
+  <section id="partners" class="wrap sec"><div class="spot" style="--tone:#f0a92e"><div class="words"><span class="tag" style="color:#f0a92e">الشركاء والمستثمرون</span><h2>كل شريك يعرف نصيبه بالأرقام</h2><p>سجّل المستثمرين برأس مالهم ونسبتهم، اقفل الشهر، ودفق يحسب نصيب كل واحد ونصيبك.</p><div class="minis"><div class="mini"><span class="ic" style="color:#f0a92e"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 109 9h-9z"></path></svg></span><b>رأس مال ونسبة</b><span>لكل مستثمر على حدة.</span></div><div class="mini"><span class="ic" style="color:#f0a92e"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z"></path></svg></span><b>تقفيل الشهر</b><span>والتوزيع يتسجل ومايتغيرش لوحده.</span></div><div class="mini"><span class="ic" style="color:#f0a92e"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM10 12h6M10 16h6"></path></svg></span><b>كشف حساب</b><span>لكل واحد بحركاته.</span></div><div class="mini"><span class="ic" style="color:#f0a92e"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg></span><b>طلبات السحب</b><span>بمهلة انت تحددها.</span></div></div><div class="chips"><span>للمدير بس</span></div></div><div class="vis"><div class="phone"><img data-src="{{partnersMob}}" alt="الشركاء والمستثمرون على الموبايل"></div></div></div></section>
+  <section id="steps" class="wrap sec">
+    <h2 class="center">من أول العميل لحد التحصيل</h2>
+    <p class="center sub">أربع خطوات، وكل واحدة بتسلّم اللي بعدها.</p>
+    <div class="steps">
+      <svg class="flow line" aria-hidden="true" viewBox="0 0 1000 60" preserveAspectRatio="none"><path d="M1000 30C875 -10 750 70 625 30S375 -10 250 30 80 60 0 30"></path></svg>
+      <div class="card step"><span class="num" style="background:#1f6fe0">1</span><h3>سجّل العميل</h3><p>بياناته وضامنه وصورة البطاقة في ملف واحد.</p></div>
+      <div class="card step"><span class="num" style="background:#0f8f7e">2</span><h3>اعمل العقد</h3><p>المقدم والمدة والفايدة، وجدول الأقساط يتحسب.</p></div>
+      <div class="card step"><span class="num" style="background:#7c4ddb">3</span><h3>تابع المستحق</h3><p>النهارده والمتأخر والجاي في شاشة واحدة.</p></div>
+      <div class="card step"><span class="num" style="background:#178a55">4</span><h3>حصّل واطبع</h3><p>الخزينة تتحدث، وإيصال ورسالة للعميل.</p></div>
+    </div>
+  </section>
+  <section id="features" class="wrap" style="padding-top:72px;padding-bottom:24px">
+    <h2 class="rv" style="margin:0 0 28px;font-size:34px;text-align:center">وكل شغلك في مكان واحد</h2>
+    <div class="grid3">
+      <sc-for list="{{features}}" as="f" hint-placeholder-count="6">
+        <div class="card feat rv" style="padding:22px">
+          <span class="fi" style="display:inline-grid;place-items:center;width:48px;height:48px;border-radius:14px;background:{{f.bg}};color:#fff"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-d="{{f.icon}}"></path></svg></span>
+          <h3 style="margin:14px 0 8px;font-size:19px">{{f.title}}</h3>
+          <p style="margin:0;color:var(--muted);line-height:1.8;font-size:15px">{{f.text}}</p>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="plans" class="wrap" style="padding-top:64px;padding-bottom:64px">
+    <h2 class="rv" style="margin:0 0 8px;font-size:34px;text-align:center">أسعار واضحة</h2>
+    <p style="margin:0 0 20px;text-align:center;color:var(--muted)">أسعار وحدود مبدئية للعرض</p>
+    <div style="display:flex;justify-content:center;gap:8px;margin-bottom:28px">
+      <button type="button" onClick="{{monthly}}" aria-pressedata-d="{{isMonth}}" style="min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--line);font-family:inherit;font-weight:800;cursor:pointer;background:{{mBg}};color:{{mFg}}">شهري</button>
+      <button type="button" onClick="{{yearly}}" aria-pressedata-d="{{isYear}}" style="min-height:44px;padding:0 22px;border-radius:99px;border:1px solid var(--line);font-family:inherit;font-weight:800;cursor:pointer;background:{{yBg}};color:{{yFg}}">سنوي · شهرين هدية</button>
+    </div>
+    <div class="grid3">
+      <sc-for list="{{plans}}" as="p" hint-placeholder-count="3">
+        <div class="card feat rv" style="padding:26px;display:flex;flex-direction:column;gap:12px;border:{{p.border}}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;font-size:21px">{{p.name}}</h3><span style="font-size:12px;font-weight:800;background:var(--soft);color:var(--link);border-radius:99px;padding:5px 12px">{{p.tag}}</span></div>
+          <div><span class="pop" style="font-size:42px;font-weight:800">{{p.price}}</span> <span style="color:var(--muted)">{{p.per}}</span></div>
+          <sc-for list="{{p.items}}" as="i" hint-placeholder-count="4"><div style="display:flex;gap:10px;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16a36a" stroke-width="2.6" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg><span>{{i}}</span></div></sc-for>
+          <button type="button" onClick="{{p.pick}}" class="btn" style="border:0;font-family:inherit;font-size:inherit;cursor:pointer;margin-top:8px">{{p.cta}}</button>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="start" style="background:#09265f;color:#fff;position:relative;overflow:hidden">
+    <svg class="flow" aria-hidden="true" viewBox="0 0 1280 240" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.45"><path d="M-20 180C240 60 480 240 760 120S1120 40 1300 90"></path><path d="M-20 220C260 100 520 280 800 160S1140 80 1300 130" style="animation-duration:10s"></path></svg>
+    <div class="wrap" style="position:relative;padding-top:56px;padding-bottom:56px;text-align:center">
+      <h2 style="margin:0 0 10px;font-size:34px">جاهز تنظّم أقساطك؟</h2>
+      <p style="margin:0 0 22px;color:#cfe0ff">ابعتلنا على واتساب ونفتحلك تجربة 14 يوم.</p>
+      <button type="button" onClick="{{openSignup}}" class="btn" style="border:0;font-family:inherit;font-size:inherit;cursor:pointer;background:#16794c"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2"></path></svg>كلّمنا على واتساب</button>
+    </div>
+  </section>
+  <footer style="text-align:center;padding:22px;color:var(--muted);font-size:14px">دفق DAFQ · 2027</footer>
+  <button type="button" class="wafab" onClick="{{openSignup}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 006 6l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2"></path></svg>تواصل معنا</button>
+  <sc-if value="{{signup}}" hint-placeholder-val="{{false}}">
+  <div style="position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px">
+    <button type="button" onClick="{{closeSignup}}" aria-label="إغلاق النافذة" style="position:absolute;inset:0;border:0;background:rgba(5,12,30,.6);cursor:pointer"></button>
+    <div class="card pop" role="dialog" aria-modal="true" aria-label="ابدأ تجربتك" style="position:relative;width:100%;max-width:420px;padding:22px;box-sizing:border-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <h3 style="margin:0;font-size:22px">ابدأ تجربتك</h3>
+        <button type="button" onClick="{{closeSignup}}" aria-label="إغلاق" style="width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:18px;cursor:pointer">✕</button>
+      </div>
+      <p style="margin:6px 0 14px;color:var(--muted);font-size:14px">{{planLine}}</p>
+      <sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <label class="fld">اسمك<input type="text" value="{{name}}" onChange="{{setName}}"></label>
+          <label class="fld">اسم الشركة أو المحل<input type="text" value="{{company}}" onChange="{{setCompany}}"></label>
+          <label class="fld">رقم الموبايل<input type="tel" dir="ltr" placeholder="01xxxxxxxxx" value="{{phone}}" onChange="{{setPhone}}"></label>
+          <sc-if value="{{error}}" hint-placeholder-val="{{false}}"><div role="alert" style="color:#d24545;font-weight:700;font-size:14px">اكتب اسمك ورقم موبايل صحيح</div></sc-if>
+          <button type="button" onClick="{{send}}" class="btn" style="border:0;font-family:inherit;font-size:16px;cursor:pointer;background:#16794c">ابعت على واتساب</button>
+        </div>
+      </sc-if>
+      <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+        <div class="pop" style="background:var(--soft);border-radius:14px;padding:16px;line-height:2;white-space:pre-line">{{message}}</div>
+        <p style="margin:12px 0 0;color:var(--muted);font-size:13px">فتحنالك واتساب بالرسالة دي. لو ما اتفتحش، ابعتها على 01061186835.</p>
+      </sc-if>
+    </div>
+  </div>
+  </sc-if>
+</div>
+</template>
+<div id="r"></div>
+<noscript><p style="font-family:system-ui;padding:24px;text-align:center">الصفحة محتاجة JavaScript. للتواصل: واتساب 01061186835</p></noscript>
+<script>class DCLogic{constructor(){this.props={}}setState(o){Object.assign(this.state,o);this.__r&&this.__r()}}
+
+class Component extends DCLogic {
+  state = { dark: (() => { try { const v = localStorage.getItem('dafq-site-theme'); if (v) return v === 'dark'; } catch {} return matchMedia('(prefers-color-scheme: dark)').matches; })(), n: 0, tab: 0, auto: true, year: false, menu: false, signup: false, plan: '', name: '', company: '', phone: '', sent: false, error: false };
+  componentDidMount() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.t = setInterval(() => { if (!reduce.matches) this.setState({ n: this.state.n + 1 }); }, 2800);
+    if (!reduce.matches) this.next();
+  }
+  next() {
+    clearTimeout(this.a);
+    this.a = setTimeout(() => {
+      if (!this.state.auto) return;
+      if (!this.state.signup) this.setState({ tab: (this.state.tab + 1) % 6 });
+      this.next();
+    }, 5000);
+  }
+  componentWillUnmount() { clearInterval(this.t); clearTimeout(this.a); }
+  renderVals() {
+    const toasts = [
+      { title: 'تم تحصيل قسط', sub: '650 ج.م · إيصال جاهز' },
+      { title: 'عقد جديد اتسجل', sub: '12 قسط · أول قسط 1 فبراير' },
+      { title: 'تذكير واتساب اتبعت', sub: 'قسط مستحق بكرة' },
+      { title: 'دفعة مقدمة', sub: '900 ج.م في حساب العميل' }
+    ];
+    const marq = ['عقود', 'أقساط', 'تحصيل', 'واتساب', 'مخازن', 'حسابات', 'تقارير', 'صلاحيات'];
+    const features = [
+      { title: 'العقود والأقساط', text: 'جدول الأقساط يتعمل لوحده، والسداد المبكر والمرتجع محسوبين.', bg: '#087bee', icon: 'M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6' },
+      { title: 'متابعة التحصيل', text: 'المتأخر والمستحق والجاي، وسطر لكل عميل بزرار تحصيل.', bg: '#16794c', icon: 'M3 6h18v12H3zM12 9a3 3 0 100 6 3 3 0 000-6' },
+      { title: 'واتساب ورابط العميل', text: 'العميل يشوف اللي دفعه واللي باقي من رابط خاص بيه.', bg: '#0f766e', icon: 'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3A4 4 0 0011 18.7l1-1' },
+      { title: 'المخازن والمشتريات', text: 'بضاعتك وموردينك وتكلفة كل صنف.', bg: '#b45309', icon: 'M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8' },
+      { title: 'حسابات كاملة', text: 'خزينة وسندات ومصروفات وقيود وميزان مراجعة.', bg: '#6d28d9', icon: 'M4 20V10M10 20V4M16 20v-8M22 20H2' },
+      { title: 'صلاحيات الموظفين', text: 'كل موظف ومندوب يشوف اللي انت تسمح بيه بس.', bg: '#be123c', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6zM9 12l2 2 4-4' }
+    ];
+    const shots = [
+      { label: 'الرئيسية', title: 'أول ما تفتح، تعرف يومك', text: 'تحصيل النهارده والمتأخر والمستحق قدامك في شاشة واحدة.', points: ['نسبة التحصيل من المستحق', 'أداء الشهر بالأرقام', 'اختصارات لأكتر حاجة بتعملها'], l: ['IMG:home-desk-light.webp', 'IMG:home-mob-light.webp'], d: ['IMG:home-desk-dark.webp', 'IMG:home-mob-dark.webp'] },
+      { label: 'تحصيل الأقساط', title: 'مين عليه، ومتأخر قد إيه', text: 'سطر لكل عميل، وكل اللي تحتاجه للتحصيل جنبه.', points: ['تحصيل بضغطة', 'واتساب واتصال من نفس السطر', 'سجّل وعد العميل بالدفع'], l: ['IMG:collect-desk-light.webp', 'IMG:collect-mob-light.webp'], d: ['IMG:collect-desk-dark.webp', 'IMG:collect-mob-dark.webp'] },
+      { label: 'العقود', title: 'كل عقد وشريط سداده', text: 'المنتج والإجمالي والقسط الجاي والمتبقي من غير ما تفتح العقد.', points: ['جاري ومتأخر بلون واضح', 'بحث بالعميل أو الجهاز أو الرقم', 'تصدير Excel'], l: ['IMG:contracts-desk-light.webp', 'IMG:contracts-mob-light.webp'], d: ['IMG:contracts-desk-dark.webp', 'IMG:contracts-mob-dark.webp'] },
+      { label: 'العملاء', title: 'ملف لكل عميل', text: 'مين منتظم ومين متأخر، والمبلغ اللي على كل واحد.', points: ['كود لكل عميل', 'واتساب واتصال بضغطة', 'فلترة المتأخرين'], l: ['IMG:clients-desk-light.webp', 'IMG:clients-mob-light.webp'], d: ['IMG:clients-desk-dark.webp', 'IMG:clients-mob-dark.webp'] },
+      { label: 'المخازن', title: 'بضاعتك محسوبة', text: 'القطع في كل مخزن وقيمتها بالتكلفة.', points: ['أكتر من مخزن', 'تنبيه للصنف اللي قرّب يخلص', 'تحويل وجرد'], l: ['IMG:stock-desk-light.webp', 'IMG:stock-mob-light.webp'], d: ['IMG:stock-desk-dark.webp', 'IMG:stock-mob-dark.webp'] },
+      { label: 'التقارير', title: 'الشهر كله في صفحة', text: 'المبيعات والمحصّل والمصروفات ومقارنة بالشهر اللي فات.', points: ['رسمة آخر 6 شهور', 'تقارير المتأخرات وأفضل العملاء', 'طباعة وتصدير'], l: ['IMG:reports-desk-light.webp', 'IMG:reports-mob-light.webp'], d: ['IMG:reports-desk-dark.webp', 'IMG:reports-mob-dark.webp'] },
+    ];
+    const blob = (id) => (String(id).startsWith('IMG:') ? 'img/' + String(id).slice(4) : id);
+    const mode = this.state.dark ? 'd' : 'l';
+    const idx = this.state.tab, sel = shots[idx];
+    const tabs = shots.map((x, i) => ({ label: x.label, on: i === idx, timer: i === idx && this.state.auto, pick: () => { clearTimeout(this.a); this.setState({ tab: i, auto: false }); } }));
+    const cur = [{ title: sel.title, text: sel.text, points: sel.points, desk: blob(sel[mode][0]), mob: blob(sel[mode][1]), alt: 'شاشة ' + sel.label + ' في دفق' }];
+    const y = this.state.year;
+    const price = (m) => (y ? m * 10 : m).toLocaleString('en-US');
+    const per = y ? 'ج.م / سنة' : 'ج.م / شهر';
+    const plans = [
+      { name: 'تجربة', tag: '14 يوم', price: '0', per: 'ج.م', border: '1px solid var(--line)', cta: 'ابدأ مجانًا', items: ['20 عقد', '2 مستخدمين', 'فرع ومخزن', 'كل الشاشات مفتوحة'] },
+      { name: 'الأساسية', tag: 'الأنسب للمحلات', price: price(250), per, border: '2px solid #087bee', cta: 'اشترك', items: ['200 عقد في الشهر', '3 مستخدمين', 'فرع ومخزن', 'عملاء بلا حدود'] },
+      { name: 'المتقدمة', tag: 'للشركات', price: price(450), per, border: '1px solid var(--line)', cta: 'اشترك', items: ['600 عقد في الشهر', '10 مستخدمين', '3 فروع و3 مخازن', 'عملاء بلا حدود'] }
+    ];
+    const on = 'var(--btn)', off = 'transparent';
+    const st = this.state;
+    const open = (plan) => this.setState({ signup: true, menu: false, plan, sent: false, error: false });
+    plans.forEach((p, i) => { p.pick = () => open(i === 0 ? '' : p.name); });
+    const planLine = st.plan ? 'الباقة: ' + st.plan : 'تجربة مجانية 14 يوم، من غير أي دفع';
+    return {
+      menu: st.menu, signup: st.signup, sent: st.sent, notSent: !st.sent, error: st.error,
+      name: st.name, company: st.company, phone: st.phone, planLine,
+      message: 'السلام عليكم، عايز أجرّب دفق.\nالاسم: ' + st.name + '\nالشركة: ' + (st.company || '—') + '\nالموبايل: ' + st.phone + (st.plan ? '\nالباقة: ' + st.plan : ''),
+      toggleMenu: () => this.setState({ menu: !this.state.menu }),
+      closeMenu: () => this.setState({ menu: false }),
+      openSignup: () => open(''),
+      closeSignup: () => this.setState({ signup: false }),
+      setName: (e) => this.setState({ name: e.target.value, error: false }),
+      setCompany: (e) => this.setState({ company: e.target.value }),
+      setPhone: (e) => this.setState({ phone: e.target.value, error: false }),
+      send: () => {
+        const ok = this.state.name.trim() && this.state.phone.replace(/\D/g, '').length >= 10;
+        if (!ok) return this.setState({ error: true });
+        const text = 'السلام عليكم، عايز أجرّب دفق.\nالاسم: ' + this.state.name + '\nالشركة: ' + (this.state.company || '—') + '\nالموبايل: ' + this.state.phone + (this.state.plan ? '\nالباقة: ' + this.state.plan : '');
+        window.open('https://wa.me/201061186835?text=' + encodeURIComponent(text), '_blank', 'noopener');
+        this.setState({ sent: true, error: false });
+      },
+      theme: st.dark ? 'dark' : '',
+      themeLabel: st.dark ? 'الوضع الفاتح' : 'الوضع الغامق',
+      toggleTheme: () => { const v = !this.state.dark; try { localStorage.setItem('dafq-site-theme', v ? 'dark' : 'light'); } catch {} this.setState({ dark: v }); },
+      tabs, cur, heroDesk: blob(shots[0][mode][0]), heroMob: blob(shots[1][mode][1]), share: blob('IMG:share.webp'),
+      partnersDesk: blob(mode === 'd' ? 'IMG:partners-desk-dark.webp' : 'IMG:partners-desk-light.webp'), partnersMob: blob(mode === 'd' ? 'IMG:partners-mob-dark.webp' : 'IMG:partners-mob-light.webp'),
+      toasts: [toasts[this.state.n % 4]],
+      marq: [...marq, ...marq, ...marq, ...marq],
+      features, plans,
+      isMonth: !y, isYear: y,
+      monthly: () => this.setState({ year: false }),
+      yearly: () => this.setState({ year: true }),
+      mBg: y ? off : on, mFg: y ? 'var(--text)' : '#fff',
+      yBg: y ? on : off, yFg: y ? '#fff' : 'var(--text)'
+    };
+  }
+}
+
+const C=new Component();
+const get=(p,sc)=>p.trim().split('.').reduce((o,k)=>o?.[k],sc);
+const fill=(t,sc)=>t.replace(/\{\{([^}]+)\}\}/g,(m,p)=>get(p,sc)??'');
+const troot=document.getElementById('t').content;let id=0;
+(function tag(n){for(const c of n.children){c.setAttribute('data-k',++id);tag(c)}})(troot);
+function walk(n,sc,suf){for(const c of [...n.children]){if(c.tagName==='SC-FOR'){const list=get(c.getAttribute('list').slice(2,-2),sc),as=c.getAttribute('as');list.forEach((it,i)=>{const h=document.createElement('div');h.innerHTML=c.innerHTML;walk(h,{...sc,[as]:it},suf+'.'+i);c.before(...h.childNodes)});c.remove();continue}
+if(c.tagName==='SC-IF'){if(get(c.getAttribute('value').slice(2,-2),sc)){walk(c,sc,suf);c.replaceWith(...c.childNodes)}else c.remove();continue}
+c.setAttribute('data-k',c.getAttribute('data-k')+suf);
+for(const a of [...c.attributes])if(a.value.includes('{{')){if(a.name.startsWith('on')){(c.__h||(c.__h={}))[a.name.slice(2)]=get(a.value.slice(2,-2),sc);c.removeAttribute(a.name)}else c.setAttribute(a.name,fill(a.value,sc))}
+const ds=c.getAttribute('data-src');if(ds!==null){c.setAttribute('src',ds);c.removeAttribute('data-src')}
+const dd=c.getAttribute('data-d');if(dd!==null){c.setAttribute('d',dd);c.removeAttribute('data-d')}
+walk(c,sc,suf)}
+for(const t of n.childNodes)if(t.nodeType===3&&t.data.includes('{{'))t.data=fill(t.data,sc)}
+function morph(old,nw){const map=new Map();for(const c of old.children)map.set(c.getAttribute('data-k'),c);const texts=[...old.childNodes].filter(x=>x.nodeType===3);let ti=0;const want=[];
+for(const c of [...nw.childNodes]){if(c.nodeType===3){const t=texts[ti++];if(t){if(t.data!==c.data)t.data=c.data;want.push(t)}else want.push(c);continue}
+if(c.nodeType!==1)continue;const o=map.get(c.getAttribute('data-k'));if(o&&o.tagName===c.tagName){for(const a of [...o.attributes])if(!c.hasAttribute(a.name))o.removeAttribute(a.name);for(const a of c.attributes)if(o.getAttribute(a.name)!==a.value)o.setAttribute(a.name,a.value);o.__h=c.__h;if(c.tagName==='INPUT'){const v=c.getAttribute('value')||'';if(o.value!==v)o.value=v}morph(o,c);want.push(o)}else want.push(c)}
+for(const x of [...old.childNodes])if(!want.includes(x))x.remove();
+want.forEach((x,i)=>{if(old.childNodes[i]!==x)old.insertBefore(x,old.childNodes[i]||null)})}
+const r=document.getElementById('r');
+function render(){const d=document.createElement('div');d.append(troot.cloneNode(true));walk(d,C.renderVals(),'');morph(r,d);document.documentElement.style.colorScheme=C.state.dark?'dark':'light'}
+for(const ev of ['click','input'])r.addEventListener(ev,e=>{let n=e.target;while(n&&n!==r){const f=n.__h&&n.__h[ev==='input'?'change':ev];if(f){f(e);break}n=n.parentNode}});
+C.__r=render;render();C.componentDidMount&&C.componentDidMount();</script>
+</body>
+</html>
