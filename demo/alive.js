@@ -1,5 +1,5 @@
 // حيوية الواجهة: أيقونات القائمة، القائمة الطائرة، ألوان الكروت، عد الأرقام، والنبض. عرض فقط، من غير أي لمس للبيانات
-import { ICONS } from './page-head.js';
+import { ICONS } from './page-head.js?v=59c9e3ff3901';
 
 const nav = document.getElementById('nav');
 const view = document.getElementById('view');

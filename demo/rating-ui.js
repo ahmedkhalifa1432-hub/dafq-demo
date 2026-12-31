@@ -1,7 +1,7 @@
 // «تقييم العملاء»: قايمة بالتقييم والبحث، وملف كل عميل، وزرار التحويل للشؤون القانونية
-import { clientRating, ratingReason, GRADES } from './rating.js';
-import { eligibleContracts, statusOf } from './legal.js';
-import { toCSV } from './reports.js';
+import { clientRating, ratingReason, GRADES } from './rating.js?v=59c9e3ff3901';
+import { eligibleContracts, statusOf } from './legal.js?v=59c9e3ff3901';
+import { toCSV } from './reports.js?v=59c9e3ff3901';
 
 const COLOR = { excellent: '#12a866', good: '#0a7aef', late: '#e09a12', bad: '#d84343', new: '#94a3b8' };
 export const badge = (g) => `<span class="rt-b rt-${g}">${GRADES[g]}</span>`;

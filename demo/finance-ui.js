@@ -1,9 +1,9 @@
 // المالية: الخزينة والأرصدة، سندات القبض والصرف، المصروفات. جداول على الكمبيوتر وكروت على الموبايل
-import { cashLedger, accountBalances, cashBalance, validateVoucher, validateExpense } from './finance.js';
-import { toCSV } from './reports.js';
-import { eventTime } from './stock.js';
-import { tafqeet } from './print-docs.js';
-import { pageHead } from './page-head.js';
+import { cashLedger, accountBalances, cashBalance, validateVoucher, validateExpense } from './finance.js?v=59c9e3ff3901';
+import { toCSV } from './reports.js?v=59c9e3ff3901';
+import { eventTime } from './stock.js?v=59c9e3ff3901';
+import { tafqeet } from './print-docs.js?v=59c9e3ff3901';
+import { pageHead } from './page-head.js?v=59c9e3ff3901';
 
 const FIN = 'المالية والخزينة';
 const short = (id) => '#' + String(id).slice(0, 6).toUpperCase();
@@ -144,7 +144,7 @@ export function createFinance(ctx) {
   async function vouchers() {
     viewEl.innerHTML = '<p class="muted">جاري التحميل...</p>';
     const [list, allAcc, { ACCOUNTS }, { VOUCHER_ACCOUNTS }, drafts, cfg, users, balances] = await Promise.all(
-      [readAll('vouchers'), ctx.cashAccounts(true), import('./accounting.js'), import('./ops.js'), readAll('voucherDrafts'), readAll('settings'), readAll('users'), readAll('cashBalances')]);
+      [readAll('vouchers'), ctx.cashAccounts(true), import('./accounting.js?v=59c9e3ff3901'), import('./ops.js?v=59c9e3ff3901'), readAll('voucherDrafts'), readAll('settings'), readAll('users'), readAll('cashBalances')]);
     if (!here('finance.vouchers')) return;
     const accounts = allAcc.filter((a) => a.active !== false);
     if (!session.isAdmin) return ctx.voucherDraftsOnly(accounts, drafts);

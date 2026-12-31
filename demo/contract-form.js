@@ -1,6 +1,6 @@
 // تحويل بيانات فورم العقد لمدخلات محرك الحسابات + التحقق منها (بدون DOM عشان نختبرها)
-import { buildContract } from './calc.js';
-import { money } from './money.js';
+import { buildContract } from './calc.js?v=59c9e3ff3901';
+import { money } from './money.js?v=59c9e3ff3901';
 
 const FREQS = ['daily', 'weekly', 'monthly', 'quarterly', 'semiannual', 'annual'];
 const INTEREST = ['none', 'percent', 'fixed'];

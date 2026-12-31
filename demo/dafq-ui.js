@@ -1,5 +1,5 @@
 // تحسينات عرض فقط: الشريط العلوي، الجداول، التنبيهات، وتفضيل الثيم لكل مستخدم. مفيش أي لمس للبيانات أو Firebase
-import { flatItems } from './nav.js';
+import { flatItems } from './nav.js?v=59c9e3ff3901';
 import './alive.js';
 const $ = (s) => document.querySelector(s);
 const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };

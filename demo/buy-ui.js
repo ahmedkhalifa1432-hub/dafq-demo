@@ -1,10 +1,10 @@
 // المشتريات والموردين: القوايم وفاتورة الشراء ودفعات الموردين ومرتجعات المشتريات
-import { balance, parseSerials } from './stock.js';
-import { validateSupplier, validatePurchase, validateSupplierPayment, supplierDue, splitDiscount } from './purchases.js';
-import { validatePurchaseReturn } from './returns.js';
-import { tafqeet } from './print-docs.js';
-import { pageHead } from './page-head.js';
-import { short, dmy, sum, norm, piastres, chips, onChips, kpis, empty, both, findBox, finder, printTable } from './ui-kit.js';
+import { balance, parseSerials } from './stock.js?v=59c9e3ff3901';
+import { validateSupplier, validatePurchase, validateSupplierPayment, supplierDue, splitDiscount } from './purchases.js?v=59c9e3ff3901';
+import { validatePurchaseReturn } from './returns.js?v=59c9e3ff3901';
+import { tafqeet } from './print-docs.js?v=59c9e3ff3901';
+import { pageHead } from './page-head.js?v=59c9e3ff3901';
+import { short, dmy, sum, norm, piastres, chips, onChips, kpis, empty, both, findBox, finder, printTable } from './ui-kit.js?v=59c9e3ff3901';
 
 const METHODS = { cash: 'نقدي', bank: 'تحويل بنكي', wallet: 'محفظة', other: 'أخرى' };
 

@@ -1,6 +1,6 @@
 // جلسة المستخدم من companies/{cid}/users/{uid}. الصلاحيات مغلقة افتراضياً، ولا دخول بلا مستند مفعّل.
 // الشركة تتحدد من userIndex/{uid}: مؤشر بس، والصلاحية الحقيقية هي وجود مستند المستخدم جوه الشركة.
-import { FLAGS } from './permissions.js';
+import { FLAGS } from './permissions.js?v=59c9e3ff3901';
 
 export async function loadSession(fs, db, uid) {
   const idx = await fs.getDoc(fs.doc(db, 'userIndex', uid));

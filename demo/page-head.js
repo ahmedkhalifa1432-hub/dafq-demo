@@ -1,5 +1,5 @@
 // رأس الصفحة الموحد لكل الشاشات: أيقونة + اسم القسم + العنوان + وصف + أزرار في مكان ثابت
-import { findLabel } from './nav.js';
+import { findLabel } from './nav.js?v=59c9e3ff3901';
 
 export const ICONS = {
   'customers.list': '<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 010 8M22 21c0-3-2-5-5-5.5"/>',

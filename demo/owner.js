@@ -1,11 +1,11 @@
 // لوحة مالك النظام: الشركات والاشتراكات والباقات والمدفوعات.
 // بتقرا وتكتب مستند الشركة ومؤشر المستخدم بس — مفيش وصول لبيانات عملاء أي شركة.
-import { initializeApp, deleteApp } from './demo-firebase.js';
-import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, deleteUser, initializeAuth, inMemoryPersistence } from './demo-firebase.js';
-import { getFirestore, doc, getDoc, getDocs, collection, writeBatch, updateDoc, serverTimestamp } from './demo-firebase.js';
-import { firebaseConfig } from './firebase-config.js';
-import { PLANS, ADDONS, GRACE_DAYS, subState, limitsOf, monthlyPrice, addDays } from './subscription.js';
-import { money as fmtMoney } from './money.js';
+import { initializeApp, deleteApp } from './demo-firebase.js?v=59c9e3ff3901';
+import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, deleteUser, initializeAuth, inMemoryPersistence } from './demo-firebase.js?v=59c9e3ff3901';
+import { getFirestore, doc, getDoc, getDocs, collection, writeBatch, updateDoc, serverTimestamp } from './demo-firebase.js?v=59c9e3ff3901';
+import { firebaseConfig } from './firebase-config.js?v=59c9e3ff3901';
+import { PLANS, ADDONS, GRACE_DAYS, subState, limitsOf, monthlyPrice, addDays } from './subscription.js?v=59c9e3ff3901';
+import { money as fmtMoney } from './money.js?v=59c9e3ff3901';
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);

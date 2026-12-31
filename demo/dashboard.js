@@ -1,5 +1,5 @@
 // حسابات الرئيسية: كلها من السجلات (العقود + الأقساط + الدفعات) بدون أرقام مخزنة مسبقاً
-import { installmentStatus } from './installments.js';
+import { installmentStatus } from './installments.js?v=59c9e3ff3901';
 
 const monthOf = (s) => s.slice(0, 7);
 

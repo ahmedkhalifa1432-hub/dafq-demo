@@ -1,7 +1,7 @@
 // شاشة متابعة الأقساط المدمجة مع تذكيرات واتساب
-import { followRows, tabOf, soon, byClient, collectTarget, templatesOf, fillMessage, countText } from './followup.js';
-import { dashboardStats, addDays } from './dashboard.js';
-import { toCSV, validateTemplate } from './reports.js';
+import { followRows, tabOf, soon, byClient, collectTarget, templatesOf, fillMessage, countText } from './followup.js?v=59c9e3ff3901';
+import { dashboardStats, addDays } from './dashboard.js?v=59c9e3ff3901';
+import { toCSV, validateTemplate } from './reports.js?v=59c9e3ff3901';
 
 const VARS = ['{الاسم}', '{المبلغ}', '{التاريخ}', '{العدد}', '{الرابط}', '{الشركة}'];
 const PHONE = '(max-width: 900px)';

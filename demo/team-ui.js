@@ -1,6 +1,6 @@
 // شاشة الصلاحيات الكاملة وشاشة الحساب الجديد
-import { PAGES, TEMPLATES, itemOn, pageOn, setItem, setPageOn, applyTemplate, permsOf } from './access.js';
-import { loginName, toEmail, isUsername, validUsername, genPassword } from './account.js';
+import { PAGES, TEMPLATES, itemOn, pageOn, setItem, setPageOn, applyTemplate, permsOf } from './access.js?v=59c9e3ff3901';
+import { loginName, toEmail, isUsername, validUsername, genPassword } from './account.js?v=59c9e3ff3901';
 
 const clone = (o) => ({ ...o, hiddenPages: [...(o.hiddenPages || [])], hiddenItems: [...(o.hiddenItems || [])] });
 

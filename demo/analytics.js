@@ -1,5 +1,5 @@
 // تحليلات من السجلات نفسها (من غير DOM): أعمار الديون، التحصيل، التدفق المتوقع، العملاء، المناديب، الأستاذ
-import { installmentStatus } from './installments.js';
+import { installmentStatus } from './installments.js?v=59c9e3ff3901';
 
 const DAY = 86400000;
 const days = (a, b) => Math.floor((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / DAY);

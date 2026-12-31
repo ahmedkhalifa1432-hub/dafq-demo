@@ -1,9 +1,9 @@
 // صفحات التقارير: صفحة لكل تقرير، على الكمبيوتر جداول وعلى الموبايل قوايم
-import { periodReport, toCSV } from './reports.js';
-import { BUCKETS, aging, efficiency, forecast, topClients, repPerformance, dayClosing, commissionDue, productProfit } from './analytics.js';
-import { repExtras, realPayments, prevMonth, change } from './visits.js';
-import { balance } from './stock.js';
-import { pageHead } from './page-head.js';
+import { periodReport, toCSV } from './reports.js?v=59c9e3ff3901';
+import { BUCKETS, aging, efficiency, forecast, topClients, repPerformance, dayClosing, commissionDue, productProfit } from './analytics.js?v=59c9e3ff3901';
+import { repExtras, realPayments, prevMonth, change } from './visits.js?v=59c9e3ff3901';
+import { balance } from './stock.js?v=59c9e3ff3901';
+import { pageHead } from './page-head.js?v=59c9e3ff3901';
 
 export const REPORTS = [
   ['reports.main', '📊', 'ملخص الفترة', 'بعت وحصّلت وصرفت كام', '#60a5fa'],
