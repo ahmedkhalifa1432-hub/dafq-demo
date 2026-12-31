@@ -277,3 +277,13 @@ td small{display:block;font-size:12.5px;color:var(--muted)}
 .lgx .tosite{position:absolute;top:24px;inset-inline-start:24px;height:44px;padding:0 14px;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:600 13px var(--font);text-decoration:none}
 .lgx .tosite:hover{border-color:var(--blue)}
 .lgx .tosite svg{width:16px;height:16px}
+
+/* بعد إنشاء الشركة: كلمة السر المؤقتة مرة واحدة */
+.done{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;max-width:520px}
+.okline{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ok);margin-bottom:14px}
+.okline span{width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--ok) 15%,transparent);display:grid;place-items:center}
+.passbox{display:flex;align-items:center;gap:10px;background:var(--field);border:1px dashed var(--line);border-radius:14px;padding:14px 16px;margin:8px 0 14px}
+.passbox b{font-size:22px;letter-spacing:2px;direction:ltr;font-variant-numeric:tabular-nums}
+.passbox .ic{margin-inline-start:auto}
+.done .acts{grid-template-columns:1fr 1fr;margin-top:16px}
+.done .acts a.btn,.done .acts button{width:100%}

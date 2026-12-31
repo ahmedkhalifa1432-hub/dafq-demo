@@ -9,6 +9,11 @@ const PASSWORD = 'demo123456';
 export const initializeApp = (config, name) => ({ options: config, name });
 export const deleteApp = async () => {};
 export const inMemoryPersistence = 'none';
+export async function deleteUser(user) {
+  const all = JSON.parse(localStorage.getItem('dafq-demo-accounts') || '{}');
+  for (const [k, v] of Object.entries(all)) if (v.uid === user?.uid) delete all[k];
+  localStorage.setItem('dafq-demo-accounts', JSON.stringify(all));
+}
 export const initializeAuth = (app) => ({ app, persistence: 'none' });
 // الحسابات المضافة من شاشة الفريق (للتجربة بس)
 const ADDED = 'dafq-demo-accounts';

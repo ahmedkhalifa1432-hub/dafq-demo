@@ -20,7 +20,7 @@ export function sessionOf(uid, u, cid) {
     throw Object.assign(new Error('الحساب ده مش متسجل على أي شركة. كلّم مالك النظام.'), { code: 'no-access' });
   }
   const isAdmin = u.role === 'admin';
-  return { uid, cid, role: u.role, isAdmin, name: u.name || '',
+  return { uid, cid, role: u.role, isAdmin, name: u.name || '', mustChange: u.mustChange === true,
     flags: Object.fromEntries(FLAGS.map(f => [f, f.startsWith('no') ? !isAdmin && u[f] === true : isAdmin || u[f] === true])),
     pay: { commissionBps: u.commissionBps || 0, commissionBase: u.commissionBase || 'collections', commissionFixed: u.commissionFixed || 0, custodyAccountId: u.custodyAccountId || '' },
     hidden: isAdmin ? [] : (u.hiddenPages || []),

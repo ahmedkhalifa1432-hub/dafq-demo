@@ -1,7 +1,7 @@
 // لوحة مالك النظام: الشركات والاشتراكات والباقات والمدفوعات.
 // بتقرا وتكتب مستند الشركة ومؤشر المستخدم بس — مفيش وصول لبيانات عملاء أي شركة.
 import { initializeApp, deleteApp } from './demo-firebase.js';
-import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, initializeAuth, inMemoryPersistence } from './demo-firebase.js';
+import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, deleteUser, initializeAuth, inMemoryPersistence } from './demo-firebase.js';
 import { getFirestore, doc, getDoc, getDocs, collection, writeBatch, updateDoc, serverTimestamp } from './demo-firebase.js';
 import { firebaseConfig } from './firebase-config.js';
 import { PLANS, ADDONS, GRACE_DAYS, subState, limitsOf, monthlyPrice, addDays } from './subscription.js';
@@ -28,7 +28,7 @@ const addMonths = (d, n) => {
 };
 
 // ===== أيقونات وقطع الواجهة: نفس التصور المعتمد =====
-const P = { home: 'M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', co: 'M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 21V9h5a1 1 0 0 1 1 1v11M3 21h18M7 8h3M7 12h3M7 16h3', box: 'M3 7.5 12 3l9 4.5-9 4.5zM3 12l9 4.5L21 12M3 16.5 12 21l9-4.5', cash: 'M2.5 5.5h19v13h-19zM2.5 10h19', plus: 'M12 5v14M5 12h14', ok: 'M5 12l5 5L20 7', clock: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l3 3', lock: 'M6 11h12v10H6zM8 11V7a4 4 0 018 0v4', warn: 'M12 3l10 18H2zM12 10v4M12 18h.01', gift: 'M4 11h16v10H4zM3 7h18v4H3zM12 7v14', users: 'M9 11a4 4 0 100-8 4 4 0 000 8M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 000-6M18 15c3 .5 4 3 4 6', pause: 'M8 5v14M16 5v14', back: 'M15 5l-7 7 7 7', search: 'M11 4a7 7 0 100 14 7 7 0 000-14M20 20l-3.5-3.5', out: 'M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h12', dots: 'M5 12h.01M12 12h.01M19 12h.01' };
+const P = { home: 'M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z', co: 'M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 21V9h5a1 1 0 0 1 1 1v11M3 21h18M7 8h3M7 12h3M7 16h3', box: 'M3 7.5 12 3l9 4.5-9 4.5zM3 12l9 4.5L21 12M3 16.5 12 21l9-4.5', cash: 'M2.5 5.5h19v13h-19zM2.5 10h19', plus: 'M12 5v14M5 12h14', ok: 'M5 12l5 5L20 7', clock: 'M12 3a9 9 0 100 18 9 9 0 000-18M12 7v5l3 3', lock: 'M6 11h12v10H6zM8 11V7a4 4 0 018 0v4', warn: 'M12 3l10 18H2zM12 10v4M12 18h.01', gift: 'M4 11h16v10H4zM3 7h18v4H3zM12 7v14', users: 'M9 11a4 4 0 100-8 4 4 0 000 8M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 000-6M18 15c3 .5 4 3 4 6', pause: 'M8 5v14M16 5v14', back: 'M15 5l-7 7 7 7', search: 'M11 4a7 7 0 100 14 7 7 0 000-14M20 20l-3.5-3.5', out: 'M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l-5-5 5-5M5 12h12', dots: 'M5 12h.01M12 12h.01M19 12h.01', copy: 'M8.5 8.5h12v12h-12zM15.5 5.5h-9a2 2 0 0 0-2 2v9' };
 const i = (n) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${P[n]}"/></svg>`;
 const WA = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2m0 2a8 8 0 1 1-4.1 14.9l-.3-.2-2.6.7.7-2.5-.2-.3A8 8 0 0 1 12 4m-3 4c-.3 0-.7.1-1 .5s-1 1-1 2.4 1 2.8 1.2 3c.1.2 2 3.2 5 4.4 2.4.9 2.9.8 3.4.7.6 0 1.8-.7 2-1.4s.3-1.3.2-1.4l-1-.5-1.6-.8c-.2 0-.4-.1-.6.2l-.8 1c-.2.2-.3.2-.5.1a6.5 6.5 0 0 1-3.3-2.9c-.2-.4 0-.5.2-.7l.4-.5.3-.5v-.5l-.8-2c-.2-.5-.4-.4-.6-.4z"/></svg>';
 const LABEL = { active: 'نشط', ok: 'نشط', soon: 'قرّب ينتهي', trial: 'تجربة', grace: 'مهلة', expired: 'انتهى', suspended: 'موقوف', missing: 'بلا اشتراك' };
@@ -50,12 +50,18 @@ const themeText = () => (curTheme() === 'dark' ? 'الوضع الفاتح' : 'ا
 // واتساب: الرقم المصري 01xxxxxxxxx بيتحول لـ 20
 const waDigits = (p) => { let d = String(p || '').replace(/\D/g, ''); if (!d) return ''; if (d.startsWith('00')) d = d.slice(2); if (d.startsWith('0')) d = '20' + d.slice(1); else if (!d.startsWith('20')) d = '20' + d; return d; };
 const waLink = (p, text) => { const d = waDigits(p); return d ? `https://wa.me/${d}?text=${encodeURIComponent(text)}` : ''; };
+// كلمة سر مؤقتة: حروف وأرقام واضحة من غير 0/O/1/I عشان ما تتقراش غلط
+const tempPass = () => {
+  const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ', N = '23456789';
+  const pick = (s, n) => [...crypto.getRandomValues(new Uint8Array(n))].map((x) => s[x % s.length]).join('');
+  return `${pick(A, 2)}${pick(N, 2)}-${pick(N, 2)}${pick(A, 2)}`;
+};
 const initials = (n) => { const w = String(n || '').trim().replace(/^ال/, ''); return w.slice(0, 2) || '؟'; };
 const plural = (n, one, two, few) => (n === 1 ? one : n === 2 ? two : n >= 3 && n <= 10 ? few : one);
 const daysBetween = (a, b) => Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000);
 
 const NAV = [['home', 'الرئيسية', 'home'], ['companies', 'الشركات', 'co'], ['payments', 'المدفوعات', 'cash'], ['plans', 'الباقات', 'box']];
-let page = 'home', current = null, companies = [], msg = '', filter = 'all', modal = '', q = '';
+let page = 'home', current = null, companies = [], msg = '', filter = 'all', modal = '', q = '', created = null;
 
 // ===== البيانات =====
 async function load() {
@@ -328,7 +334,7 @@ function newPage() {
      <div class="two2">
       <div class="card"><h4 class="sh">الشركة والمدير</h4>
         ${fld('اسم الشركة', 'f-name')}${fld('اسم المدير', 'f-admin')}${fld('رقم الموبايل', 'f-phone', '', 'بيتبعتله عليه الإيصالات والتنبيهات', 'tel')}
-        ${fld('إيميل الدخول', 'f-email', '', '', 'email')}${fld('كلمة مرور مؤقتة', 'f-pass', '', 'المدير يغيّرها من الإعدادات', 'password')}
+        ${fld('إيميل الدخول', 'f-email', '', 'النظام هيولّد كلمة سر مؤقتة ويوريهالك مرة واحدة بعد الإنشاء', 'email')}
       </div>
       <div class="card"><h4 class="sh">الباقة</h4>
         <div class="chips">${Object.entries(PLANS).map(([k, p]) => `<button type="button" class="chip ${k === 'trial' ? 'on' : ''}" data-newplan="${k}">${p.name}</button>`).join('')}</div>
@@ -339,6 +345,26 @@ function newPage() {
         <p class="hint" id="f-msg">بعد الإنشاء ابعتله الإيميل وكلمة المرور على واتساب.</p>
       </div>
      </div>`);
+}
+
+function createdPage() {
+  const c = created || {};
+  const text = `أهلاً ${c.admin || ''}، تم تفعيل اشتراك ${c.name || ''} على دفق.\nرابط الدخول: ${location.origin}${location.pathname.replace(/owner\.html$/, 'login.html')}\nالإيميل: ${c.email}\nكلمة السر المؤقتة: ${c.pass}\nأول ما تدخل هيطلب منك تختار كلمة سر خاصة بيك.`;
+  const wa = waLink(c.phone, text);
+  return shell('الشركة اتعملت', hx(c.name || ''),
+    `<div class="done">
+      <div class="okline"><span>✓</span> ${hx(c.name || '')} اتعملت وجاهزة</div>
+      <h3 class="sh">كلمة السر المؤقتة</h3>
+      <p class="hint">دي أول وآخر مرة تشوفها. ابعتها للمدير، وأول ما يدخل هيختار كلمة سر خاصة بيه ومش هتبقى تعرفها.</p>
+      <div class="passbox"><b id="tp">${hx(c.pass || '')}</b><button type="button" class="ic" id="cp-pass" title="نسخ">${i('copy')}</button></div>
+      <div class="urow"><span>إيميل الدخول</span><b><bdi>${hx(c.email || '')}</bdi></b></div>
+      <div class="acts">
+        ${wa ? `<a class="btn pri" href="${wa}" target="_blank" rel="noopener">${WA}ابعتها واتساب</a>` : ''}
+        <button type="button" class="btn" id="cp-all">انسخ البيانات كلها</button>
+        <button type="button" class="btn" data-go="companies">تمام، رجّعني للشركات</button>
+      </div>
+      <p class="hint" id="cp-msg"></p>
+    </div>`);
 }
 
 // ===== العمليات =====
@@ -400,33 +426,44 @@ async function setAddon(c, key, step) {
 }
 async function createCompany(planKey) {
   const get = (id) => document.getElementById(id).value.trim();
-  const name = get('f-name'), admin = get('f-admin'), phone = get('f-phone'), email = get('f-email'), pass = get('f-pass');
+  const name = get('f-name'), admin = get('f-admin'), phone = get('f-phone'), email = get('f-email');
   const out = document.getElementById('f-msg');
-  if (name.length < 2 || !email.includes('@') || pass.length < 6) { out.className = 'hint err'; out.textContent = 'اكتب اسم الشركة وإيميل صحيح وكلمة مرور 6 حروف على الأقل.'; return; }
+  if (name.length < 2 || !email.includes('@')) { out.className = 'hint err'; out.textContent = 'اكتب اسم الشركة وإيميل صحيح.'; return; }
   out.className = 'hint'; out.textContent = 'جاري الإنشاء...';
+  const pass = tempPass();
   const second = initializeApp(firebaseConfig, 'co-' + Date.now());
-  let uid;
+  const secondAuth = initializeAuth(second, { persistence: inMemoryPersistence });
+  let made = null;
   try {
-    const secondAuth = initializeAuth(second, { persistence: inMemoryPersistence });
-    ({ user: { uid } } = await createUserWithEmailAndPassword(secondAuth, email, pass));
-    await signOut(secondAuth);
+    ({ user: made } = await createUserWithEmailAndPassword(secondAuth, email, pass));
   } catch (e) {
     out.className = 'hint err';
-    out.textContent = e?.code === 'auth/email-already-in-use' ? 'الإيميل ده متسجل قبل كده.' : 'مش قادر أعمل الحساب. راجع الإيميل وكلمة المرور.';
+    out.textContent = e?.code === 'auth/email-already-in-use' ? 'الإيميل ده متسجل قبل كده.' : 'مش قادر أعمل الحساب. راجع الإيميل.';
     await deleteApp(second); return;
   }
-  await deleteApp(second);
-  const id = newId(), start = today();
+  const uid = made.uid, id = newId(), start = today();
   const end = planKey === 'trial' ? addDays(start, 14) : addMonths(start, 1);
-  const b = writeBatch(db);
-  b.set(doc(db, 'companies', id), { name, adminName: admin, adminEmail: email, adminPhone: phone, planKey, planName: PLANS[planKey].name,
-    price: PLANS[planKey].price, period: 'monthly', status: 'active', startDate: start, endDate: end, graceEnd: addDays(end, GRACE_DAYS),
-    addons: { contracts: 0, users: 0, branches: 0 }, ...limitFields(planKey, {}), createdAt: serverTimestamp() });
-  b.set(doc(db, 'companies', id, 'users', uid), { name: admin || name, email, phone, role: 'admin', active: true, createdAt: serverTimestamp() });
-  b.set(doc(db, 'userIndex', uid), { companyId: id });
-  await b.commit();
-  msg = `${name} اتعملت ✓ ابعتله الإيميل وكلمة المرور`;
-  page = 'companies';
+  try {
+    const b = writeBatch(db);
+    b.set(doc(db, 'companies', id), { name, adminName: admin, adminEmail: email, adminPhone: phone, planKey, planName: PLANS[planKey].name,
+      price: PLANS[planKey].price, period: 'monthly', status: 'active', startDate: start, endDate: end, graceEnd: addDays(end, GRACE_DAYS),
+      addons: { contracts: 0, users: 0, branches: 0 }, ...limitFields(planKey, {}), createdAt: serverTimestamp() });
+    b.set(doc(db, 'companies', id, 'users', uid), { name: admin || name, email, phone, role: 'admin', active: true, mustChange: true, createdAt: serverTimestamp() });
+    b.set(doc(db, 'companies', id, 'seats', 'users'), { n: 1, last: uid });
+    b.set(doc(db, 'userIndex', uid), { companyId: id });
+    await b.commit();
+  } catch (err) {
+    // الشركة ما اتعملتش: نمسح حساب الدخول عشان ما يفضلش معلّق ويمنعك تعيد المحاولة بنفس الإيميل
+    try { await deleteUser(made); } catch { /* الحساب هيتشال يدوي من فايربيز */ }
+    await deleteApp(second);
+    out.className = 'hint err';
+    out.textContent = 'مش قادر أعمل الشركة دلوقتي (القواعد رفضت الكتابة). الحساب اتلغى، جرب تاني.';
+    return;
+  }
+  await signOut(secondAuth).catch(() => {});
+  await deleteApp(second);
+  created = { name, admin, email, phone, pass };
+  page = 'created';
   await refresh();
 }
 
@@ -434,7 +471,13 @@ async function createCompany(planKey) {
 let newPlan = 'trial';
 function draw() {
   root.innerHTML = page === 'companies' ? companiesPage() : page === 'plans' ? plansPage()
-    : page === 'payments' ? paymentsPage() : page === 'new' ? newPage() : home();
+    : page === 'payments' ? paymentsPage() : page === 'new' ? newPage() : page === 'created' ? createdPage() : home();
+  if (page === 'created' && created) {
+    const say = (t) => { const m = document.getElementById('cp-msg'); if (m) m.textContent = t; };
+    const copy = async (t) => { try { await navigator.clipboard.writeText(t); say('اتنسخ ✓'); } catch { say('مش قادر أنسخ، اكتبها بإيدك.'); } };
+    document.getElementById('cp-pass').onclick = () => copy(created.pass);
+    document.getElementById('cp-all').onclick = () => copy(`الإيميل: ${created.email}\nكلمة السر المؤقتة: ${created.pass}`);
+  }
   msg = '';
   const box = document.getElementById('q');
   if (box) {
@@ -464,7 +507,7 @@ root.addEventListener('click', async (e) => {
   const c = companies.find((x) => x.id === current);
   try {
     if (el.dataset.logout !== undefined) return signOut(auth);
-    if (el.dataset.go) { page = el.dataset.go; current = null; modal = ''; if (page === 'new') newPlan = 'trial'; return draw(); }
+    if (el.dataset.go) { page = el.dataset.go; current = null; modal = ''; created = null; if (page === 'new') newPlan = 'trial'; return draw(); }
     if (el.dataset.close !== undefined) { if (modal) modal = ''; else current = null; return draw(); }
     if (el.dataset.filter) { filter = el.dataset.filter; return draw(); }
     if (el.dataset.open) { current = el.dataset.open; modal = ''; return draw(); }

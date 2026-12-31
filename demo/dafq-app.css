@@ -1712,3 +1712,27 @@ body #view .set-chips button { min-height:36px !important; height:auto !importan
 #view .seg3 button.on { background:linear-gradient(135deg,#087bee,#0a95ff); color:#fff; border-color:transparent; }
 #view .es-chk { display:flex; align-items:center; gap:8px; min-height:44px; margin:0; }
 #view .es-chk input { width:18px; height:18px; accent-color:var(--blue); }
+
+/* ===== أول دخول: اختيار كلمة سر جديدة ===== */
+body.first-pass #mtop, body.first-pass aside, body.first-pass #sub-bar, body.first-pass .dtop { display:none !important; }
+body.first-pass main, body.first-pass #view { margin:0 !important; padding:0 !important; width:auto !important; }
+#view .fp-wrap { min-height:70vh; display:grid; place-items:center; padding:20px 12px; }
+#view .fp-card { width:min(460px,100%); background:var(--surface); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow); padding:28px; }
+#view .fp-logo { width:46px; height:46px; border-radius:14px; background:linear-gradient(135deg,#0a95ff,#066acd); display:grid; place-items:center; color:#fff; font-weight:800; font-size:20px; margin-bottom:16px; }
+#view .fp-card h1 { font-size:22px; letter-spacing:-.4px; margin:0; }
+#view .fp-sub { color:var(--muted); font-size:14px; margin:6px 0 20px; line-height:1.8; }
+#view .fp-f { display:block; margin-bottom:14px; }
+#view .fp-f span { display:block; font-size:13px; color:var(--muted); margin-bottom:6px; }
+#view .fp-f input { width:100%; height:50px; border-radius:12px; border:1px solid var(--line); background:var(--field); padding:0 14px; font-size:16px; color:var(--text); }
+#view .fp-f input:focus { outline:0; border-color:var(--blue); box-shadow:0 0 0 4px rgba(8,123,238,.18); }
+#view .fp-rules { list-style:none; display:flex; flex-direction:column; gap:6px; margin:4px 0 18px; padding:0; }
+#view .fp-rules li { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted); }
+#view .fp-rules i { width:16px; height:16px; border-radius:50%; border:2px solid var(--line); flex:none; }
+#view .fp-rules li.on { color:var(--ok,#16a36a); }
+#view .fp-rules li.on i { border-color:var(--ok,#16a36a); background:var(--ok,#16a36a); }
+#view .fp-go { width:100%; height:52px; border:0; border-radius:14px; background:linear-gradient(135deg,#087bee,#0a95ff); color:#fff; font:inherit; font-weight:700; font-size:15px; cursor:pointer; box-shadow:0 14px 26px -16px #087bee; }
+#view .fp-go[disabled] { opacity:.6; pointer-events:none; }
+#view .fp-msg { min-height:20px; margin:10px 0 0; font-size:13px; color:var(--muted); }
+#view .fp-msg.bad { color:var(--err); font-weight:700; }
+#view .fp-tiny { color:var(--muted); font-size:12.5px; margin-top:10px; line-height:1.9; text-align:center; }
+#view .fp-out { display:block; margin:14px auto 0; border:0; background:none; color:var(--muted); font:inherit; font-size:13px; text-decoration:underline; cursor:pointer; }

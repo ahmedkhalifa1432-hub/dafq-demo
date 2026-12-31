@@ -4238,6 +4238,62 @@
   };
 
   // حارس الدخول: لو مفيش مستخدم، يرجّع لصفحة الدخول
+  // أول دخول بكلمة سر مؤقتة: لازم يختار واحدة خاصة بيه قبل ما يستخدم البرنامج
+  function forceNewPassword(user) {
+    navEl.style.display = 'none';
+    document.body.classList.add('first-pass');
+    viewEl.innerHTML = `<div class="fp-wrap"><div class="fp-card">
+      <div class="fp-logo">د</div>
+      <h1>اختار كلمة السر بتاعتك</h1>
+      <p class="fp-sub">أهلاً ${hx(session.name || '')} 👋 إنت داخل بكلمة سر مؤقتة. اختار واحدة خاصة بيك دلوقتي — مش هيعرفها حد غيرك، ولا حتى صاحب النظام.</p>
+      <label class="fp-f" hidden id="fp-old-wrap"><span>اكتب الكلمة المؤقتة تاني للتأكيد</span><input id="fp-old" type="password" autocomplete="current-password"></label>
+      <label class="fp-f"><span>كلمة السر الجديدة</span><input id="fp-new" type="password" autocomplete="new-password"></label>
+      <ul class="fp-rules">
+        <li data-r="len"><i></i>8 حروف على الأقل</li>
+        <li data-r="mix"><i></i>فيها حرف ورقم</li>
+      </ul>
+      <label class="fp-f"><span>اكتبها تاني للتأكيد</span><input id="fp-again" type="password" autocomplete="new-password"></label>
+      <button class="fp-go" id="fp-go" type="button">احفظ وادخل البرنامج</button>
+      <p class="fp-msg" id="fp-msg"></p>
+      <p class="fp-tiny">مش هتقدر تستخدم البرنامج قبل ما تغيّرها. لو نسيتها بعد كده، فيه «نسيت كلمة السر» في صفحة الدخول.</p>
+      <button class="fp-out" type="button" id="fp-out">تسجيل الخروج</button>
+    </div></div>`;
+    const el = (id) => document.getElementById(id);
+    const ok = (p) => ({ len: p.length >= 8, mix: /[A-Za-z\u0600-\u06FF]/.test(p) && /[0-9]/.test(p) });
+    const paint = () => {
+      const r = ok(el('fp-new').value);
+      viewEl.querySelectorAll('[data-r]').forEach((li) => li.classList.toggle('on', !!r[li.dataset.r]));
+    };
+    el('fp-new').oninput = paint;
+    el('fp-out').onclick = () => signOut(auth);
+    el('fp-go').onclick = async () => {
+      const msg = el('fp-msg'), pass = el('fp-new').value, again = el('fp-again').value;
+      const r = ok(pass);
+      msg.className = 'fp-msg bad';
+      if (!r.len || !r.mix) { msg.textContent = 'كلمة السر لازم تكون 8 حروف على الأقل وفيها حرف ورقم.'; return; }
+      if (pass !== again) { msg.textContent = 'الكلمتين مش زي بعض.'; return; }
+      el('fp-go').disabled = true;
+      msg.className = 'fp-msg'; msg.textContent = 'جاري الحفظ...';
+      try {
+        const old = el('fp-old').value;
+        if (old) await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, old));
+        await updatePassword(user, pass);
+        await fsWrite.updateDoc(fsWrite.doc(db, 'companies', session.cid, 'users', session.uid), { mustChange: false, updatedAt: fsWrite.serverTimestamp() });
+        window.location.reload();
+      } catch (err) {
+        el('fp-go').disabled = false;
+        msg.className = 'fp-msg bad';
+        if (String(err?.code || '').includes('requires-recent-login')) {
+          el('fp-old-wrap').hidden = false;
+          msg.textContent = 'عشان الأمان، اكتب الكلمة المؤقتة تاني وبعدين احفظ.';
+        } else if (String(err?.code || '').includes('weak-password')) msg.textContent = 'كلمة السر ضعيفة، اختار واحدة أطول.';
+        else if (String(err?.code || '').includes('invalid-credential') || String(err?.code || '').includes('wrong-password')) msg.textContent = 'الكلمة المؤقتة غلط.';
+        else msg.textContent = 'مش قادر أحفظ دلوقتي. جرب تاني.';
+      }
+    };
+    el('fp-new').focus();
+  }
+
   onAuthStateChanged(auth, async (user) => {
     if (!user) { window.location.replace('./login.html'); return; }
     document.getElementById('user').textContent = user.email || '';
@@ -4255,6 +4311,7 @@
       navEl.style.display = 'none';
       return;
     }
+    if (session.mustChange && !preview) { forceNewPassword(user); return; }
     navEl.style.display = '';
     repo = createData(fsRead, db, session); ops = withCashRefresh(createOps(fsWrite, db, session));
     loadSub().catch(() => {});
