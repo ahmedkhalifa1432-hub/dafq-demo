@@ -353,6 +353,7 @@ function loginBox(error = '') {
       <p class="tiny">البيانات بتبان بعد الدخول بس.</p>
     </aside>
     <main class="access">
+      <a class="tosite" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>الصفحة الرئيسية</a>
       <button type="button" class="themebtn" data-theme-go>${MOON}${themeText()}</button>
       <div class="card">
         <img class="cardlogo l" src="dafq-logo.png" alt="دفق DAFQ">

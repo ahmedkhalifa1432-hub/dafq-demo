@@ -32,6 +32,8 @@
   .bars{display:flex;align-items:flex-end;gap:6px;height:36px;margin-top:8px} .bars i{flex:1;background:linear-gradient(#37c4ff,#087bee);border-radius:4px 4px 0 0}
   .steps{display:flex;align-items:center;margin-top:8px;height:36px} .steps i{width:12px;height:12px;border-radius:50%;background:#37c4ff} .steps b{flex:1;height:2px;background:rgba(255,255,255,.25)}
   .access{display:grid;place-items:center;padding:72px var(--s4) var(--s4);position:relative}
+  .tosite{position:absolute;top:var(--s4);inset-inline-start:var(--s4);height:44px;padding:0 var(--s3);display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);color:var(--text);font:600 var(--fs-s) var(--font);text-decoration:none}
+  .tosite:hover{text-decoration:none;border-color:var(--blue)} .tosite svg{width:16px;height:16px}
   .theme{position:absolute;top:var(--s4);inset-inline-end:var(--s4);height:44px;padding:0 var(--s3);display:flex;gap:var(--s1);align-items:center;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface);color:var(--text);font:600 var(--fs-s) var(--font);cursor:pointer}
   .theme svg{width:18px;height:18px}
   .card{width:100%;max-width:430px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow);padding:clamp(24px,3vw,40px)}
@@ -115,6 +117,7 @@
     <div class="mini" aria-hidden="true"><div>التحصيلات<div class="bars"><i style="height:40%"></i><i style="height:65%"></i><i style="height:52%"></i><i style="height:80%"></i><i style="height:70%"></i><i style="height:100%"></i></div></div><div>مسار العملية<div class="steps"><i></i><b></b><i></i><b></b><i></i><b></b><i></i></div></div></div>
   </aside>
   <main class="access">
+    <a class="tosite" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>الصفحة الرئيسية</a>
     <button class="theme" id="theme" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg><span id="theme-label"></span></button>
     <div class="card">
       <h1>أهلاً بيك في دفق</h1>
