@@ -1,8 +1,8 @@
 // بديل محلي لـ Firebase لنسخة التجربة فقط: البيانات في متصفحك (localStorage) ومفيش أي اتصال بسيرفر.
 // قواعد الأمان مش متطبقة هنا — الصلاحيات من الشاشات وطبقة التطبيق بس.
-import { SEED } from './demo-seed.js';
+import { SEED, SEED_VERSION } from './demo-seed.js';
 
-const KEY = 'dafq-demo-db', AUTH = 'dafq-demo-user';
+const KEY = 'dafq-demo-db', AUTH = 'dafq-demo-user', VER = 'dafq-demo-ver';
 const USERS = { 'admin@demo.test': 'admin', 'staff@demo.test': 'staff', 'owner@demo.test': 'owner' };
 const PASSWORD = 'demo123456';
 
@@ -57,9 +57,13 @@ export const reauthenticateWithCredential = async (u, c) => {
 const clone = (x) => JSON.parse(JSON.stringify(x));
 function load() {
   const raw = localStorage.getItem(KEY);
-  if (raw) return JSON.parse(raw);
+  // نسخة تجربة جديدة؟ نبدأ من بياناتها، عشان بيانات قديمة الشكل ما تكسرش الدخول
+  if (raw && localStorage.getItem(VER) === SEED_VERSION) return JSON.parse(raw);
   const db = clone(SEED);
   save(db);
+  localStorage.setItem(VER, SEED_VERSION);
+  for (const k of ['dafq-demo-accounts', 'dafq-demo-passwords']) localStorage.removeItem(k);
+  sessionStorage.removeItem(AUTH); localStorage.removeItem(AUTH);
   return db;
 }
 function save(db) { localStorage.setItem(KEY, JSON.stringify(db)); }
