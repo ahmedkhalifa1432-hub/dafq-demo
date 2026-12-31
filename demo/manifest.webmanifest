@@ -1,6 +1,6 @@
 {
- "name": "دفق DAFQ",
- "short_name": "دفق",
+ "name": "DAFQ — دفق",
+ "short_name": "DAFQ",
  "start_url": "./app.html",
  "display": "standalone",
  "lang": "ar",
