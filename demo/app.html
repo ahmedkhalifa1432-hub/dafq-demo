@@ -448,8 +448,8 @@
 
 </style>
 <script>(function(){var t;try{t=localStorage.getItem('sky-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sky-theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="dafq-tokens.css?v=59c9e3ff3901">
-<link rel="stylesheet" href="dafq-app.css?v=59c9e3ff3901">
+<link rel="stylesheet" href="dafq-tokens.css?v=629393f61049">
+<link rel="stylesheet" href="dafq-app.css?v=629393f61049">
 </head>
 <body>
 <div id="print-head" aria-hidden="true"></div>
@@ -497,67 +497,67 @@
 
 
 <script type="module">
-  import { initializeApp, deleteApp } from './demo-firebase.js?v=59c9e3ff3901';
-  import { getAuth, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword, initializeAuth, inMemoryPersistence, createUserWithEmailAndPassword } from './demo-firebase.js?v=59c9e3ff3901';
-  import { firebaseConfig } from './firebase-config.js?v=59c9e3ff3901';
-  import { getFirestore, collection, doc, getDoc as rawGetDoc, setDoc, getDocs as rawGetDocs, query, where, addDoc, writeBatch, updateDoc, deleteDoc, serverTimestamp, runTransaction, increment } from './demo-firebase.js?v=59c9e3ff3901';
-  import { NAV, flatItems, findLabel } from './nav.js?v=59c9e3ff3901';
-  import { pageHead, setPage } from './page-head.js?v=59c9e3ff3901';
-  import { ask, askDelete, askText, tell } from './dialogs.js?v=59c9e3ff3901';
-  import { parseContractForm, egp } from './contract-form.js?v=59c9e3ff3901';
-  import { money as fmtMoney } from './money.js?v=59c9e3ff3901';
-  import { DEFAULT_REMINDER, receiptText, statementText, parseCsv, planImport, IMPORT_COLUMNS, BACKUP_COLLECTIONS } from './extras.js?v=59c9e3ff3901';
-  import { installmentStatus, applyPayment } from './installments.js?v=59c9e3ff3901';
-  import { createState, setAmount, resetState, total as sumState, setDate } from './schedule-edit.js?v=59c9e3ff3901';
-  import { buildDates } from './calc.js?v=59c9e3ff3901';
-  import { contractSummary } from './contract-summary.js?v=59c9e3ff3901';
-  import { subState, usageOf, limitsOf, monthlyPrice, canAddContract, PLANS, ADDONS } from './subscription.js?v=59c9e3ff3901';
-  import { dashboardStats, collectionPeriod, portfolio, addDays } from './dashboard.js?v=59c9e3ff3901';
-  import { createData } from './data.js?v=59c9e3ff3901';
-  import { createOps, contractPayload, cairoDate, VOUCHER_ACCOUNTS, saleReturnMath, shareRows, OpError } from './ops.js?v=59c9e3ff3901';
-  import { loadSession, sessionOf } from './session.js?v=59c9e3ff3901';
-  import { createHider, landing, TEMPLATES, applyTemplate, permsOf } from './access.js?v=59c9e3ff3901';
-  import { createTeamScreens } from './team-ui.js?v=59c9e3ff3901';
-  import { loginName, isInternal } from './account.js?v=59c9e3ff3901';
+  import { initializeApp, deleteApp } from './demo-firebase.js?v=629393f61049';
+  import { getAuth, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword, initializeAuth, inMemoryPersistence, createUserWithEmailAndPassword } from './demo-firebase.js?v=629393f61049';
+  import { firebaseConfig } from './firebase-config.js?v=629393f61049';
+  import { getFirestore, collection, doc, getDoc as rawGetDoc, setDoc, getDocs as rawGetDocs, query, where, addDoc, writeBatch, updateDoc, deleteDoc, serverTimestamp, runTransaction, increment } from './demo-firebase.js?v=629393f61049';
+  import { NAV, flatItems, findLabel } from './nav.js?v=629393f61049';
+  import { pageHead, setPage } from './page-head.js?v=629393f61049';
+  import { ask, askDelete, askText, tell } from './dialogs.js?v=629393f61049';
+  import { parseContractForm, egp } from './contract-form.js?v=629393f61049';
+  import { money as fmtMoney } from './money.js?v=629393f61049';
+  import { DEFAULT_REMINDER, receiptText, statementText, parseCsv, planImport, IMPORT_COLUMNS, BACKUP_COLLECTIONS } from './extras.js?v=629393f61049';
+  import { installmentStatus, applyPayment } from './installments.js?v=629393f61049';
+  import { createState, setAmount, resetState, total as sumState, setDate } from './schedule-edit.js?v=629393f61049';
+  import { buildDates } from './calc.js?v=629393f61049';
+  import { contractSummary } from './contract-summary.js?v=629393f61049';
+  import { subState, usageOf, limitsOf, monthlyPrice, canAddContract, PLANS, ADDONS } from './subscription.js?v=629393f61049';
+  import { dashboardStats, collectionPeriod, portfolio, addDays } from './dashboard.js?v=629393f61049';
+  import { createData } from './data.js?v=629393f61049';
+  import { createOps, contractPayload, cairoDate, VOUCHER_ACCOUNTS, saleReturnMath, shareRows, OpError } from './ops.js?v=629393f61049';
+  import { loadSession, sessionOf } from './session.js?v=629393f61049';
+  import { createHider, landing, TEMPLATES, applyTemplate, permsOf } from './access.js?v=629393f61049';
+  import { createTeamScreens } from './team-ui.js?v=629393f61049';
+  import { loginName, isInternal } from './account.js?v=629393f61049';
   const PREVIEW = 'dafq-preview';
-  import { canOpen, FLAGS, HIDEABLE } from './permissions.js?v=59c9e3ff3901';
-  import { linkedEntries, ledgerEntries, assetEntries } from './accounting.js?v=59c9e3ff3901';
-  import { statementRows, statementPeriod } from './statement.js?v=59c9e3ff3901';
-  import { applyDiscount } from './discount.js?v=59c9e3ff3901';
-  import { validateClient, normalizePhone, clientRole, openingNet, validateOpening, missingCodes } from './clients.js?v=59c9e3ff3901';
-  import { STATUSES, PRIORITIES, statusOf, eligibleContracts, caseStats, newCase, caseUpdate } from './legal.js?v=59c9e3ff3901';
-  import { validateMovement, balance, transferPair, signedQty, parseSerials, validateSerialIssue, serialState, eventTime } from './stock.js?v=59c9e3ff3901';
-  import { validateSupplier, validatePurchase, validateSupplierPayment, supplierDue , splitDiscount } from './purchases.js?v=59c9e3ff3901';
-  import { validateAsset, accumulatedDepreciation } from './fixed-assets.js?v=59c9e3ff3901';
-  import { validateBranch, validateRep } from './company.js?v=59c9e3ff3901';
-  import { createInvestorScreens } from './investors-ui.js?v=59c9e3ff3901';
-  import { createRatingScreens } from './rating-ui.js?v=59c9e3ff3901';
-  import { createRouteScreens, clearRouteCache } from './route-ui.js?v=59c9e3ff3901';
-  import { createVisitScreens } from './visits-ui.js?v=59c9e3ff3901';
-  import { prevMonth } from './visits.js?v=59c9e3ff3901';
-  import { toCSV, validateTemplate, renderTemplate } from './reports.js?v=59c9e3ff3901';
-  import { whatsAppLink, assertNotLocked } from './whatsapp.js?v=59c9e3ff3901';
-  import { createFollowUp } from './followup-ui.js?v=59c9e3ff3901';
-  import { createLegal } from './legal-ui.js?v=59c9e3ff3901';
-  import { createAssets } from './assets-ui.js?v=59c9e3ff3901';
-  import { createAccounting } from './accounting-ui.js?v=59c9e3ff3901';
-  import { createReports } from './reports-ui.js?v=59c9e3ff3901';
-  import { createFinance } from './finance-ui.js?v=59c9e3ff3901';
-  import { createStock } from './stock-ui.js?v=59c9e3ff3901';
-  import { createBuy } from './buy-ui.js?v=59c9e3ff3901';
-  import { createSales } from './sales-ui.js?v=59c9e3ff3901';
-  import { liveOnly, DEFAULT_TEMPLATES } from './followup.js?v=59c9e3ff3901';
-  import { BUCKETS, aging, efficiency, forecast, topClients, repPerformance, ledgerOf, balanceSheet, dayClosing, commissionDue, productProfit } from './analytics.js?v=59c9e3ff3901';
-  import { priceOptions } from './products.js?v=59c9e3ff3901';
-  import { promissoryNote, legalContract, installmentReceipts, thermalReceipt, receiptRows, RECEIPT_FILTERS } from './print-docs.js?v=59c9e3ff3901';
-  import { smsLink, smsParts } from './sms.js?v=59c9e3ff3901';
-  import { createCatalog } from './catalog.js?v=59c9e3ff3901';
-  import { assertStockOpen } from './stock-control.js?v=59c9e3ff3901';
-  import { setLockDate, reconcileCash, COMPANY_TYPES } from './accounting-control.js?v=59c9e3ff3901';
-  import { validateVoucher, validateExpense, cashLedger, cashBalance, accountBalances, treasuryTotal } from './finance.js?v=59c9e3ff3901';
-  import { ACCOUNTS, validateEntry, derivedEntries, trialBalance, incomeStatement } from './accounting.js?v=59c9e3ff3901';
-  import { validateSalesReturn, validatePurchaseReturn } from './returns.js?v=59c9e3ff3901';
-  import { diffContract, editableFields, closedContract } from './contract-edit.js?v=59c9e3ff3901';
+  import { canOpen, FLAGS, HIDEABLE } from './permissions.js?v=629393f61049';
+  import { linkedEntries, ledgerEntries, assetEntries } from './accounting.js?v=629393f61049';
+  import { statementRows, statementPeriod } from './statement.js?v=629393f61049';
+  import { applyDiscount } from './discount.js?v=629393f61049';
+  import { validateClient, normalizePhone, clientRole, openingNet, validateOpening, missingCodes } from './clients.js?v=629393f61049';
+  import { STATUSES, PRIORITIES, statusOf, eligibleContracts, caseStats, newCase, caseUpdate } from './legal.js?v=629393f61049';
+  import { validateMovement, balance, transferPair, signedQty, parseSerials, validateSerialIssue, serialState, eventTime } from './stock.js?v=629393f61049';
+  import { validateSupplier, validatePurchase, validateSupplierPayment, supplierDue , splitDiscount } from './purchases.js?v=629393f61049';
+  import { validateAsset, accumulatedDepreciation } from './fixed-assets.js?v=629393f61049';
+  import { validateBranch, validateRep } from './company.js?v=629393f61049';
+  import { createInvestorScreens } from './investors-ui.js?v=629393f61049';
+  import { createRatingScreens } from './rating-ui.js?v=629393f61049';
+  import { createRouteScreens, clearRouteCache } from './route-ui.js?v=629393f61049';
+  import { createVisitScreens } from './visits-ui.js?v=629393f61049';
+  import { prevMonth } from './visits.js?v=629393f61049';
+  import { toCSV, validateTemplate, renderTemplate } from './reports.js?v=629393f61049';
+  import { whatsAppLink, assertNotLocked } from './whatsapp.js?v=629393f61049';
+  import { createFollowUp } from './followup-ui.js?v=629393f61049';
+  import { createLegal } from './legal-ui.js?v=629393f61049';
+  import { createAssets } from './assets-ui.js?v=629393f61049';
+  import { createAccounting } from './accounting-ui.js?v=629393f61049';
+  import { createReports } from './reports-ui.js?v=629393f61049';
+  import { createFinance } from './finance-ui.js?v=629393f61049';
+  import { createStock } from './stock-ui.js?v=629393f61049';
+  import { createBuy } from './buy-ui.js?v=629393f61049';
+  import { createSales } from './sales-ui.js?v=629393f61049';
+  import { liveOnly, DEFAULT_TEMPLATES } from './followup.js?v=629393f61049';
+  import { BUCKETS, aging, efficiency, forecast, topClients, repPerformance, ledgerOf, balanceSheet, dayClosing, commissionDue, productProfit } from './analytics.js?v=629393f61049';
+  import { priceOptions } from './products.js?v=629393f61049';
+  import { promissoryNote, legalContract, installmentReceipts, thermalReceipt, receiptRows, RECEIPT_FILTERS } from './print-docs.js?v=629393f61049';
+  import { smsLink, smsParts } from './sms.js?v=629393f61049';
+  import { createCatalog } from './catalog.js?v=629393f61049';
+  import { assertStockOpen } from './stock-control.js?v=629393f61049';
+  import { setLockDate, reconcileCash, COMPANY_TYPES } from './accounting-control.js?v=629393f61049';
+  import { validateVoucher, validateExpense, cashLedger, cashBalance, accountBalances, treasuryTotal } from './finance.js?v=629393f61049';
+  import { ACCOUNTS, validateEntry, derivedEntries, trialBalance, incomeStatement } from './accounting.js?v=629393f61049';
+  import { validateSalesReturn, validatePurchaseReturn } from './returns.js?v=629393f61049';
+  import { diffContract, editableFields, closedContract } from './contract-edit.js?v=629393f61049';
   const todayStr = () => cairoDate(); // نفس التاريخ المحاسبي اللي بتتسجل بيه العمليات
 
   const app = initializeApp(firebaseConfig);
@@ -818,7 +818,7 @@
           <label>نوع الفائدة<select id="f-interestType"><option value="none">بدون فائدة</option><option value="percent">نسبة %</option><option value="fixed">مبلغ ثابت</option></select></label>
           <label>أساس احتساب الفائدة<select id="f-interestBase"><option value="after">بعد خصم المقدم</option><option value="total">على إجمالي المبلغ</option></select></label>
           <label>قيمة الفائدة<input id="f-interestValue" type="number" step="0.01" min="0" value="0"><small class="ferr" id="e-interestValue"></small></label>
-          <label>عدد الأقساط<input id="f-count" type="number" min="1" max="120" value="12"><small class="ferr" id="e-count"></small></label>
+          <label>عدد الأقساط<input id="f-count" type="number" min="1" max="36" value="12"><small class="ferr" id="e-count"></small></label>
           <label>تكرار الأقساط<select id="f-frequency">${FREQ_OPTS('monthly')}</select><small class="ferr" id="e-frequency"></small></label>
           <label>تاريخ أول قسط<input id="f-startDate" type="date"><small class="ferr" id="e-startDate"></small></label>
           <label>فترة السماح (أيام)<input id="f-graceDays" type="number" min="0" value="0"><small class="ferr" id="e-graceDays"></small></label>
@@ -4337,7 +4337,7 @@
     else render(valid ? start : landing(session));
   });
 </script>
-<script type="module" src="dafq-ui.js?v=59c9e3ff3901"></script>
-<script type="module" src="picker.js?v=59c9e3ff3901"></script>
+<script type="module" src="dafq-ui.js?v=629393f61049"></script>
+<script type="module" src="picker.js?v=629393f61049"></script>
 </body>
 </html>

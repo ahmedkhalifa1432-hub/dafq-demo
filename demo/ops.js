@@ -1,13 +1,13 @@
 // كل كتابات التطبيق تمر من هنا. العملية المركبة داخل runTransaction أو writeBatch واحد، والقواعد هي الحكم الأخير.
 const CONTACT = ['phone', 'email', 'address', 'mapsUrl'];
 
-import { maxLockDate } from './accounting-control.js?v=59c9e3ff3901';
-import { monthEnd } from './accounting-book.js?v=59c9e3ff3901';
-import { accumulatedDepreciation } from './fixed-assets.js?v=59c9e3ff3901';
-import { shiftMonths, nextDue } from './contract-tools.js?v=59c9e3ff3901';
-import { money as fmtMoney } from './money.js?v=59c9e3ff3901';
-import { findDuplicate, nextSku, normName } from './products.js?v=59c9e3ff3901';
-import { clean } from './safe.js?v=59c9e3ff3901';
+import { maxLockDate } from './accounting-control.js?v=629393f61049';
+import { monthEnd } from './accounting-book.js?v=629393f61049';
+import { accumulatedDepreciation } from './fixed-assets.js?v=629393f61049';
+import { shiftMonths, nextDue } from './contract-tools.js?v=629393f61049';
+import { money as fmtMoney } from './money.js?v=629393f61049';
+import { findDuplicate, nextSku, normName } from './products.js?v=629393f61049';
+import { clean } from './safe.js?v=629393f61049';
 export class OpError extends Error {}
 const fail = (m) => { throw new OpError(m); };
 
@@ -26,7 +26,7 @@ export function contractPayload(c, lines, advance = null) {
   const t = c.totals, netTotal = out.reduce((s, l) => s + l.netTotal, 0);
   if (netTotal !== t.cashPrice) fail('سعر العقد لا يساوي مجموع البنود');
   const schedule = c.schedule.map((x) => ({ amount: x.amount, dueDate: x.dueDate }));
-  if (schedule.length < 1 || schedule.length > 120 || schedule.some((x) => !(x.amount > 0) || !x.dueDate)) fail('جدول الأقساط غير صحيح');
+  if (schedule.length < 1 || schedule.length > 36 || schedule.some((x) => !(x.amount > 0) || !x.dueDate)) fail('جدول الأقساط غير صحيح (أقصى عدد 36 قسط)');
   if (schedule.reduce((s, x) => s + x.amount, 0) !== netTotal - t.downPayment + t.interest) fail('مجموع الأقساط لا يساوي المتبقي');
   const downAdvance = advance ? advance.amount : 0;
   if (downAdvance > t.downPayment) fail(`المقدم لازم يكون على الأقل قيمة الإيصال (${fmtMoney(downAdvance)})`);

@@ -1,5 +1,5 @@
 // مطابقة المخزون والتسويات وإيقاف الحركات
-import { balance } from './stock.js?v=59c9e3ff3901';
+import { balance } from './stock.js?v=629393f61049';
 
 // مطابقة: رصيد الحركات مقابل عدد السيريالات الموجودة فعلاً في المخزن (للأصناف اللي بتتتبع بالسيريال)
 export function reconcileSerials({ products, movements, serialEvents, warehouses }) {

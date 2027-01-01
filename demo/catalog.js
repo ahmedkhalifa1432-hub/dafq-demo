@@ -1,11 +1,11 @@
 // شاشات المنتجات والتصنيفات والماركات. الكتابة كلها من خلال ops، والقراءة من repo.
-import { validateProduct, marginOf, UNITS, findDuplicate } from './products.js?v=59c9e3ff3901';
-import { balance } from './stock.js?v=59c9e3ff3901';
-import { ask, askDelete, tell } from './dialogs.js?v=59c9e3ff3901';
+import { validateProduct, marginOf, UNITS, findDuplicate } from './products.js?v=629393f61049';
+import { balance } from './stock.js?v=629393f61049';
+import { ask, askDelete, tell } from './dialogs.js?v=629393f61049';
 
-import { pageHead } from './page-head.js?v=59c9e3ff3901';
-import { CAT_ICONS, guessIcon, iconSvg } from './cat-icons.js?v=59c9e3ff3901';
-import { dmy, sum, chips, onChips, both, empty } from './ui-kit.js?v=59c9e3ff3901';
+import { pageHead } from './page-head.js?v=629393f61049';
+import { CAT_ICONS, guessIcon, iconSvg } from './cat-icons.js?v=629393f61049';
+import { dmy, sum, chips, onChips, both, empty } from './ui-kit.js?v=629393f61049';
 export function createCatalog({ viewEl, getRepo, getOps, getSession, popup, hx, fmt }) {
   const load = async (name) => (await getRepo().snap(name)).docs.map(d => ({ id: d.id, ...d.data() }));
   const byName = (a, b) => String(a.name).localeCompare(String(b.name), 'ar');

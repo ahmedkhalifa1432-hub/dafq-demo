@@ -1,5 +1,5 @@
 // الشؤون القانونية: ملف لكل عقد، بحالة وأولوية ومسؤولين وسجل متابعة
-import { contractSummary } from './contract-summary.js?v=59c9e3ff3901';
+import { contractSummary } from './contract-summary.js?v=629393f61049';
 
 export const STATUSES = { open: 'مفتوح', court: 'متداول بالمحكمة', judgment: 'صدر حكم', settlement: 'تسوية', closed: 'مغلق' };
 export const PRIORITIES = { low: 'منخفضة', normal: 'عادية', urgent: 'عاجلة' };

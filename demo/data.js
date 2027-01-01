@@ -1,6 +1,6 @@
 // كل قراءات التطبيق من Firestore تمر من هنا، والاستعلام يتحدد حسب الدور.
 // قواعد Firestore لا تفلتر: استعلام الموظف لازم يكون مقيداً بمفتاح تقدر القاعدة تثبت ملكيته.
-import { clean } from './safe.js?v=59c9e3ff3901';
+import { clean } from './safe.js?v=629393f61049';
 
 const OPEN = ['warehouses', 'branches', 'reps', 'cashAccounts', 'settings', 'calendar', 'categories', 'brands']; // لكل موظف مفعّل
 const BY_CLIENT = ['contracts', 'requests', 'advances', 'clientOpeningBalances', 'reminders'];

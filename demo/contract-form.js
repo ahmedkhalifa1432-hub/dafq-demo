@@ -1,6 +1,6 @@
 // تحويل بيانات فورم العقد لمدخلات محرك الحسابات + التحقق منها (بدون DOM عشان نختبرها)
-import { buildContract } from './calc.js?v=59c9e3ff3901';
-import { money } from './money.js?v=59c9e3ff3901';
+import { buildContract } from './calc.js?v=629393f61049';
+import { money } from './money.js?v=629393f61049';
 
 const FREQS = ['daily', 'weekly', 'monthly', 'quarterly', 'semiannual', 'annual'];
 const INTEREST = ['none', 'percent', 'fixed'];
@@ -25,7 +25,7 @@ export function parseContractForm(f) {
   if (!f.device?.trim()) errors.device = 'اكتب اسم الجهاز';
   if (!(cashPrice > 0)) errors.cashPrice = 'سعر الجهاز لازم يكون أكبر من صفر';
   if (!(downPayment >= 0) || downPayment > cashPrice) errors.downPayment = 'المقدم لازم يكون بين صفر وسعر الجهاز';
-  if (!Number.isInteger(count) || count < 1 || count > 120) errors.count = 'عدد الأقساط من 1 لـ 120';
+  if (!Number.isInteger(count) || count < 1 || count > 36) errors.count = 'عدد الأقساط من 1 لـ 36 (3 سنين)';
   if (!FREQS.includes(f.frequency)) errors.frequency = 'اختار التكرار';
   if (!f.startDate) errors.startDate = 'اختار تاريخ أول قسط';
   if (interestType !== 'none' && !(interestValue >= 0)) errors.interestValue = 'قيمة الفائدة غير صحيحة';

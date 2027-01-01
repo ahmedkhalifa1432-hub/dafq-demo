@@ -1,6 +1,6 @@
 // بديل محلي لـ Firebase لنسخة التجربة فقط: البيانات في متصفحك (localStorage) ومفيش أي اتصال بسيرفر.
 // قواعد الأمان مش متطبقة هنا — الصلاحيات من الشاشات وطبقة التطبيق بس.
-import { SEED, SEED_VERSION } from './demo-seed.js?v=59c9e3ff3901';
+import { SEED, SEED_VERSION } from './demo-seed.js?v=629393f61049';
 
 const KEY = 'dafq-demo-db', AUTH = 'dafq-demo-user', VER = 'dafq-demo-ver';
 const USERS = { 'admin@demo.test': 'admin', 'staff@demo.test': 'staff', 'owner@demo.test': 'owner' };
