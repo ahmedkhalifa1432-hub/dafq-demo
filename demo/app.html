@@ -448,8 +448,8 @@
 
 </style>
 <script>(function(){var t;try{t=localStorage.getItem('sky-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sky-theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="dafq-tokens.css?v=629393f61049">
-<link rel="stylesheet" href="dafq-app.css?v=629393f61049">
+<link rel="stylesheet" href="dafq-tokens.css?v=05df65c7b266">
+<link rel="stylesheet" href="dafq-app.css?v=05df65c7b266">
 </head>
 <body>
 <div id="print-head" aria-hidden="true"></div>
@@ -497,67 +497,67 @@
 
 
 <script type="module">
-  import { initializeApp, deleteApp } from './demo-firebase.js?v=629393f61049';
-  import { getAuth, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword, initializeAuth, inMemoryPersistence, createUserWithEmailAndPassword } from './demo-firebase.js?v=629393f61049';
-  import { firebaseConfig } from './firebase-config.js?v=629393f61049';
-  import { getFirestore, collection, doc, getDoc as rawGetDoc, setDoc, getDocs as rawGetDocs, query, where, addDoc, writeBatch, updateDoc, deleteDoc, serverTimestamp, runTransaction, increment } from './demo-firebase.js?v=629393f61049';
-  import { NAV, flatItems, findLabel } from './nav.js?v=629393f61049';
-  import { pageHead, setPage } from './page-head.js?v=629393f61049';
-  import { ask, askDelete, askText, tell } from './dialogs.js?v=629393f61049';
-  import { parseContractForm, egp } from './contract-form.js?v=629393f61049';
-  import { money as fmtMoney } from './money.js?v=629393f61049';
-  import { DEFAULT_REMINDER, receiptText, statementText, parseCsv, planImport, IMPORT_COLUMNS, BACKUP_COLLECTIONS } from './extras.js?v=629393f61049';
-  import { installmentStatus, applyPayment } from './installments.js?v=629393f61049';
-  import { createState, setAmount, resetState, total as sumState, setDate } from './schedule-edit.js?v=629393f61049';
-  import { buildDates } from './calc.js?v=629393f61049';
-  import { contractSummary } from './contract-summary.js?v=629393f61049';
-  import { subState, usageOf, limitsOf, monthlyPrice, canAddContract, PLANS, ADDONS } from './subscription.js?v=629393f61049';
-  import { dashboardStats, collectionPeriod, portfolio, addDays } from './dashboard.js?v=629393f61049';
-  import { createData } from './data.js?v=629393f61049';
-  import { createOps, contractPayload, cairoDate, VOUCHER_ACCOUNTS, saleReturnMath, shareRows, OpError } from './ops.js?v=629393f61049';
-  import { loadSession, sessionOf } from './session.js?v=629393f61049';
-  import { createHider, landing, TEMPLATES, applyTemplate, permsOf } from './access.js?v=629393f61049';
-  import { createTeamScreens } from './team-ui.js?v=629393f61049';
-  import { loginName, isInternal } from './account.js?v=629393f61049';
+  import { initializeApp, deleteApp } from './demo-firebase.js?v=05df65c7b266';
+  import { getAuth, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword, initializeAuth, inMemoryPersistence, createUserWithEmailAndPassword } from './demo-firebase.js?v=05df65c7b266';
+  import { firebaseConfig } from './firebase-config.js?v=05df65c7b266';
+  import { getFirestore, collection, doc, getDoc as rawGetDoc, setDoc, getDocs as rawGetDocs, query, where, addDoc, writeBatch, updateDoc, deleteDoc, serverTimestamp, runTransaction, increment } from './demo-firebase.js?v=05df65c7b266';
+  import { NAV, flatItems, findLabel } from './nav.js?v=05df65c7b266';
+  import { pageHead, setPage } from './page-head.js?v=05df65c7b266';
+  import { ask, askDelete, askText, tell } from './dialogs.js?v=05df65c7b266';
+  import { parseContractForm, egp } from './contract-form.js?v=05df65c7b266';
+  import { money as fmtMoney } from './money.js?v=05df65c7b266';
+  import { DEFAULT_REMINDER, receiptText, statementText, parseCsv, planImport, IMPORT_COLUMNS, BACKUP_COLLECTIONS } from './extras.js?v=05df65c7b266';
+  import { installmentStatus, applyPayment } from './installments.js?v=05df65c7b266';
+  import { createState, setAmount, resetState, total as sumState, setDate } from './schedule-edit.js?v=05df65c7b266';
+  import { buildDates } from './calc.js?v=05df65c7b266';
+  import { contractSummary } from './contract-summary.js?v=05df65c7b266';
+  import { subState, usageOf, limitsOf, monthlyPrice, canAddContract, PLANS, ADDONS } from './subscription.js?v=05df65c7b266';
+  import { dashboardStats, collectionPeriod, portfolio, addDays } from './dashboard.js?v=05df65c7b266';
+  import { createData } from './data.js?v=05df65c7b266';
+  import { createOps, contractPayload, cairoDate, VOUCHER_ACCOUNTS, saleReturnMath, shareRows, OpError } from './ops.js?v=05df65c7b266';
+  import { loadSession, sessionOf } from './session.js?v=05df65c7b266';
+  import { createHider, landing, TEMPLATES, applyTemplate, permsOf } from './access.js?v=05df65c7b266';
+  import { createTeamScreens } from './team-ui.js?v=05df65c7b266';
+  import { loginName, isInternal } from './account.js?v=05df65c7b266';
   const PREVIEW = 'dafq-preview';
-  import { canOpen, FLAGS, HIDEABLE } from './permissions.js?v=629393f61049';
-  import { linkedEntries, ledgerEntries, assetEntries } from './accounting.js?v=629393f61049';
-  import { statementRows, statementPeriod } from './statement.js?v=629393f61049';
-  import { applyDiscount } from './discount.js?v=629393f61049';
-  import { validateClient, normalizePhone, clientRole, openingNet, validateOpening, missingCodes } from './clients.js?v=629393f61049';
-  import { STATUSES, PRIORITIES, statusOf, eligibleContracts, caseStats, newCase, caseUpdate } from './legal.js?v=629393f61049';
-  import { validateMovement, balance, transferPair, signedQty, parseSerials, validateSerialIssue, serialState, eventTime } from './stock.js?v=629393f61049';
-  import { validateSupplier, validatePurchase, validateSupplierPayment, supplierDue , splitDiscount } from './purchases.js?v=629393f61049';
-  import { validateAsset, accumulatedDepreciation } from './fixed-assets.js?v=629393f61049';
-  import { validateBranch, validateRep } from './company.js?v=629393f61049';
-  import { createInvestorScreens } from './investors-ui.js?v=629393f61049';
-  import { createRatingScreens } from './rating-ui.js?v=629393f61049';
-  import { createRouteScreens, clearRouteCache } from './route-ui.js?v=629393f61049';
-  import { createVisitScreens } from './visits-ui.js?v=629393f61049';
-  import { prevMonth } from './visits.js?v=629393f61049';
-  import { toCSV, validateTemplate, renderTemplate } from './reports.js?v=629393f61049';
-  import { whatsAppLink, assertNotLocked } from './whatsapp.js?v=629393f61049';
-  import { createFollowUp } from './followup-ui.js?v=629393f61049';
-  import { createLegal } from './legal-ui.js?v=629393f61049';
-  import { createAssets } from './assets-ui.js?v=629393f61049';
-  import { createAccounting } from './accounting-ui.js?v=629393f61049';
-  import { createReports } from './reports-ui.js?v=629393f61049';
-  import { createFinance } from './finance-ui.js?v=629393f61049';
-  import { createStock } from './stock-ui.js?v=629393f61049';
-  import { createBuy } from './buy-ui.js?v=629393f61049';
-  import { createSales } from './sales-ui.js?v=629393f61049';
-  import { liveOnly, DEFAULT_TEMPLATES } from './followup.js?v=629393f61049';
-  import { BUCKETS, aging, efficiency, forecast, topClients, repPerformance, ledgerOf, balanceSheet, dayClosing, commissionDue, productProfit } from './analytics.js?v=629393f61049';
-  import { priceOptions } from './products.js?v=629393f61049';
-  import { promissoryNote, legalContract, installmentReceipts, thermalReceipt, receiptRows, RECEIPT_FILTERS } from './print-docs.js?v=629393f61049';
-  import { smsLink, smsParts } from './sms.js?v=629393f61049';
-  import { createCatalog } from './catalog.js?v=629393f61049';
-  import { assertStockOpen } from './stock-control.js?v=629393f61049';
-  import { setLockDate, reconcileCash, COMPANY_TYPES } from './accounting-control.js?v=629393f61049';
-  import { validateVoucher, validateExpense, cashLedger, cashBalance, accountBalances, treasuryTotal } from './finance.js?v=629393f61049';
-  import { ACCOUNTS, validateEntry, derivedEntries, trialBalance, incomeStatement } from './accounting.js?v=629393f61049';
-  import { validateSalesReturn, validatePurchaseReturn } from './returns.js?v=629393f61049';
-  import { diffContract, editableFields, closedContract } from './contract-edit.js?v=629393f61049';
+  import { canOpen, FLAGS, HIDEABLE } from './permissions.js?v=05df65c7b266';
+  import { linkedEntries, ledgerEntries, assetEntries } from './accounting.js?v=05df65c7b266';
+  import { statementRows, statementPeriod } from './statement.js?v=05df65c7b266';
+  import { applyDiscount } from './discount.js?v=05df65c7b266';
+  import { validateClient, normalizePhone, clientRole, openingNet, validateOpening, missingCodes } from './clients.js?v=05df65c7b266';
+  import { STATUSES, PRIORITIES, statusOf, eligibleContracts, caseStats, newCase, caseUpdate } from './legal.js?v=05df65c7b266';
+  import { validateMovement, balance, transferPair, signedQty, parseSerials, validateSerialIssue, serialState, eventTime } from './stock.js?v=05df65c7b266';
+  import { validateSupplier, validatePurchase, validateSupplierPayment, supplierDue , splitDiscount } from './purchases.js?v=05df65c7b266';
+  import { validateAsset, accumulatedDepreciation } from './fixed-assets.js?v=05df65c7b266';
+  import { validateBranch, validateRep } from './company.js?v=05df65c7b266';
+  import { createInvestorScreens } from './investors-ui.js?v=05df65c7b266';
+  import { createRatingScreens } from './rating-ui.js?v=05df65c7b266';
+  import { createRouteScreens, clearRouteCache } from './route-ui.js?v=05df65c7b266';
+  import { createVisitScreens } from './visits-ui.js?v=05df65c7b266';
+  import { prevMonth } from './visits.js?v=05df65c7b266';
+  import { toCSV, validateTemplate, renderTemplate } from './reports.js?v=05df65c7b266';
+  import { whatsAppLink, assertNotLocked } from './whatsapp.js?v=05df65c7b266';
+  import { createFollowUp } from './followup-ui.js?v=05df65c7b266';
+  import { createLegal } from './legal-ui.js?v=05df65c7b266';
+  import { createAssets } from './assets-ui.js?v=05df65c7b266';
+  import { createAccounting } from './accounting-ui.js?v=05df65c7b266';
+  import { createReports } from './reports-ui.js?v=05df65c7b266';
+  import { createFinance } from './finance-ui.js?v=05df65c7b266';
+  import { createStock } from './stock-ui.js?v=05df65c7b266';
+  import { createBuy } from './buy-ui.js?v=05df65c7b266';
+  import { createSales } from './sales-ui.js?v=05df65c7b266';
+  import { liveOnly, DEFAULT_TEMPLATES } from './followup.js?v=05df65c7b266';
+  import { BUCKETS, aging, efficiency, forecast, topClients, repPerformance, ledgerOf, balanceSheet, dayClosing, commissionDue, productProfit } from './analytics.js?v=05df65c7b266';
+  import { priceOptions } from './products.js?v=05df65c7b266';
+  import { promissoryNote, legalContract, installmentReceipts, thermalReceipt, receiptRows, RECEIPT_FILTERS } from './print-docs.js?v=05df65c7b266';
+  import { smsLink, smsParts } from './sms.js?v=05df65c7b266';
+  import { createCatalog } from './catalog.js?v=05df65c7b266';
+  import { assertStockOpen } from './stock-control.js?v=05df65c7b266';
+  import { setLockDate, reconcileCash, COMPANY_TYPES } from './accounting-control.js?v=05df65c7b266';
+  import { validateVoucher, validateExpense, cashLedger, cashBalance, accountBalances, treasuryTotal } from './finance.js?v=05df65c7b266';
+  import { ACCOUNTS, validateEntry, derivedEntries, trialBalance, incomeStatement } from './accounting.js?v=05df65c7b266';
+  import { validateSalesReturn, validatePurchaseReturn } from './returns.js?v=05df65c7b266';
+  import { diffContract, editableFields, closedContract } from './contract-edit.js?v=05df65c7b266';
   const todayStr = () => cairoDate(); // نفس التاريخ المحاسبي اللي بتتسجل بيه العمليات
 
   const app = initializeApp(firebaseConfig);
@@ -567,6 +567,11 @@
   const db = getFirestore(app);
   // القراءة كلها من data.js حسب دور المستخدم
   let session=null, repo=null, ops=null;
+  // رسالة الخطأ للمستخدم: لو الاشتراك منتهي نقولها صريحة بدل «مش مسموح»
+  let subBlocked = false;
+  const why = (err, fallback) => err?.constructor?.name === 'OpError' ? err.message
+    : err?.code === 'permission-denied' ? (subBlocked ? 'اشتراك الشركة منتهي. كلّم دفق للتجديد وهيرجع الشغل على طول.' : 'مش مسموح لك بالعملية دي')
+    : fallback;
   const fsWrite={collection,doc,getDoc:rawGetDoc,getDocs:rawGetDocs,query,where,setDoc,updateDoc,deleteDoc,writeBatch,runTransaction,serverTimestamp,increment};
   const fsRead = { collection, doc, getDoc: rawGetDoc, getDocs: rawGetDocs, query, where };
 
@@ -1162,7 +1167,7 @@
         }
         msg.textContent = session.isAdmin ? 'اتسجل الطلب ✓ اعتمده من «طلبات العقود».' : 'اتبعت للمدير للاعتماد ✓';
       } catch (err) {
-        const why = err.constructor.name === 'OpError' ? err.message : 'مش قادر أبعت الطلب دلوقتي، راجع الاتصال والصلاحيات';
+        const why = why(err, 'مش قادر أبعت الطلب دلوقتي، راجع الاتصال والصلاحيات');
         // الطلب لو اتسجل منعيدش إرساله عشان ما يتكررش العقد
         if (id) msg.textContent = `الطلب اتسجل بس ماتنفذش: ${why}. كمّله من «طلبات العقود».`;
         else { btn.disabled = false; msg.textContent = why; }
@@ -1324,7 +1329,7 @@
       // التحصيل اتسجل خلاص: لو الإيصال فشل منظهرش رسالة إنه متسجلش
       showReceipt({ contractId: inst.contractId, date: todayStr(), total: piastres, parts, fine, fresh: true }).catch(() => tell('اتسجل التحصيل، بس مش قادر أعرض الإيصال'));
     } catch (err) {
-      const text = err.constructor.name === 'OpError' ? err.message : 'مش قادر أسجل التحصيل دلوقتي';
+      const text = why(err, 'مش قادر أسجل التحصيل دلوقتي');
       if (msgEl) msgEl.textContent = text; else tell(text);
     }
   }
@@ -1415,7 +1420,7 @@
           <td>${session.isAdmin && a.status === 'open' ? '<button class="btn-small ghost" type="button" data-refund>رد المبلغ للعميل</button>' : ''}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">مفيش إيصالات</div>'}`;
     document.getElementById('adv-back').onclick = () => renderContractsIndex();
     const msg = document.getElementById('adv-msg');
-    const fail = (err) => { msg.textContent = err.constructor.name === 'OpError' ? err.message : 'مش قادر أسجل دلوقتي'; };
+    const fail = (err) => { msg.textContent = why(err, 'مش قادر أسجل دلوقتي'); };
     document.getElementById('adv-save').onclick = async (e) => {
       e.target.disabled = true;
       try {
@@ -1464,7 +1469,7 @@
       const act = (sel, fn) => { const btn = card.querySelector(sel); if (!btn) return; btn.onclick = async () => {
         const all = card.querySelectorAll('button'); all.forEach(x => x.disabled = true);
         try { await fn(); renderContractRequests(); }
-        catch (err) { all.forEach(x => x.disabled = false); msg.textContent = err.constructor.name === 'OpError' ? err.message : 'العملية ما تمتش، جرّب تاني'; }
+        catch (err) { all.forEach(x => x.disabled = false); msg.textContent = why(err, 'العملية ما تمتش، جرّب تاني'); }
       }; };
       act('[data-ok]', async () => {
         await ops.approveContract(id);
@@ -1873,7 +1878,7 @@
           m.remove(); redo();
         } catch (err) {
           go.disabled = false;
-          msg.textContent = err.constructor.name === 'OpError' ? err.message : 'مش قادر أنفذ العملية دلوقتي';
+          msg.textContent = why(err, 'مش قادر أنفذ العملية دلوقتي');
         }
       };
     };
@@ -2212,7 +2217,7 @@
       try {
         await ops.approveCost({ balanceId: card.dataset.cost, value: Math.round(Number(v) * 100), bookValue: Math.round(Number(card.querySelector('[data-b]').value) * 100) });
         stock().opening();
-      } catch (err) { e.target.disabled = false; msg.textContent = err.constructor.name === 'OpError' ? err.message : 'مش قادر أعتمد دلوقتي'; }
+      } catch (err) { e.target.disabled = false; msg.textContent = why(err, 'مش قادر أعتمد دلوقتي'); }
     });
   }
 
@@ -2327,7 +2332,7 @@
       try { if (f.date > todayStr()) throw new Error('التاريخ مينفعش يكون في المستقبل'); data = build(f); } catch (err) { msg.textContent = err.message; return; }
       ok.disabled = true;
       try { if (saver) await saver(data, target !== col); else await ops.addMaster(target, data); done(); }
-      catch (err) { ok.disabled = false; msg.textContent = err.constructor.name === 'OpError' ? err.message : 'مش قادر أحفظ دلوقتي'; }
+      catch (err) { ok.disabled = false; msg.textContent = why(err, 'مش قادر أحفظ دلوقتي'); }
     };
     ok.onclick = () => save(col);
     if (draftCol) m.querySelector('[data-draft]').onclick = () => save(draftCol);
@@ -2345,7 +2350,7 @@
         if (b.dataset.go) await post(list.find(d => d.id === id));
         else await ops.dropDraft(col, id);
         rerender();
-      } catch (err) { b.disabled = false; tell(err.constructor.name === 'OpError' ? err.message : 'مش قادر أنفذ دلوقتي'); }
+      } catch (err) { b.disabled = false; tell(why(err, 'مش قادر أنفذ دلوقتي')); }
     });
   }
 
@@ -2518,7 +2523,7 @@
       const btn = m.querySelector('button[type="submit"]'), msg = m.querySelector('[data-msg]');
       btn.disabled = true; msg.textContent = 'جاري الحفظ...';
       try { await run(m.querySelector('#ct-value').value, m.querySelector('#ct-why').value); m.remove(); done(); }
-      catch (err) { btn.disabled = false; msg.textContent = err.constructor.name === 'OpError' ? err.message : 'مش قادر أنفذ العملية دلوقتي'; }
+      catch (err) { btn.disabled = false; msg.textContent = why(err, 'مش قادر أنفذ العملية دلوقتي'); }
     };
   }
 
@@ -2529,7 +2534,7 @@
     ok.onclick = async () => {
       ok.disabled = true;
       try { await run(m.querySelector('[data-why]').value, !!m.querySelector('[data-opt]')?.checked); m.remove(); done(); }
-      catch (err) { ok.disabled = false; msg.textContent = (err.constructor.name === 'OpError' ? err.message : 'مش قادر أعكس دلوقتي'); }
+      catch (err) { ok.disabled = false; msg.textContent = (why(err, 'مش قادر أعكس دلوقتي')); }
     };
   }
 
@@ -2736,7 +2741,7 @@
         if (btn.dataset.m === 'del') await ops.deleteMaster(col, row.id);
         else await ops.setMasterActive(col, row.id, row.active === false);
         redraw();
-      } catch (err) { btn.disabled = false; tell(err.constructor.name === 'OpError' ? err.message : 'مش قادر أنفذ دلوقتي'); }
+      } catch (err) { btn.disabled = false; tell(why(err, 'مش قادر أنفذ دلوقتي')); }
     });
   }
   function editName(title, current, save, redraw) {
@@ -2744,7 +2749,7 @@
     bg.querySelector('[data-ok]').onclick = async () => {
       const name = bg.querySelector('[data-new]').value.trim(), msg = bg.querySelector('[data-msg]');
       if (name.length < 2) { msg.textContent = 'اكتب الاسم'; return; }
-      try { await save(name); redraw(); } catch (err) { msg.textContent = err.constructor.name === 'OpError' ? err.message : 'مش قادر أحفظ دلوقتي'; }
+      try { await save(name); redraw(); } catch (err) { msg.textContent = why(err, 'مش قادر أحفظ دلوقتي'); }
     };
   }
 
@@ -3260,6 +3265,7 @@
       const co = await repo.company();
       const counter = co ? await repo.one('counters', todayStr().slice(0, 7)) : null;
       subInfo = { co, counter, state: subState(co, todayStr()) };
+      subBlocked = ['expired', 'suspended', 'missing'].includes(subInfo.state.state);
     } catch { subInfo = null; }
     drawSubBar();
     return subInfo;
@@ -3580,7 +3586,7 @@
       try {
         await ops.assignClient({ clientId: f.dataset.assign, to: f.querySelector('[data-to]').value, code: code === '' ? null : Number(code), reason: f.querySelector('[data-reason]').value });
         renderAssign(onlyUnassigned);
-      } catch (err) { btn.disabled = false; msg.textContent = err.constructor.name === 'OpError' ? err.message : 'مش قادر أحفظ الإسناد دلوقتي'; }
+      } catch (err) { btn.disabled = false; msg.textContent = why(err, 'مش قادر أحفظ الإسناد دلوقتي'); }
     });
   }
 
@@ -3707,7 +3713,7 @@
           drawDetail();
           viewEl.appendChild(m);
           refreshCash();
-        } catch (err) { save.disabled = false; m.querySelector('[data-msg]').textContent = err.constructor.name === 'OpError' ? err.message : 'مش قادر أسجل دلوقتي'; }
+        } catch (err) { save.disabled = false; m.querySelector('[data-msg]').textContent = why(err, 'مش قادر أسجل دلوقتي'); }
       };
     };
 
@@ -3783,7 +3789,7 @@
           if (!await ask('رد الدفعة المقدمة', 'المبلغ هيترد للعميل من نفس الخزنة.', 'رد المبلغ')) return;
           back.disabled = true;
           try { await ops.refundAdvance(a.id); a.status = 'refunded'; refreshCash(); drawDetail(); }
-          catch (err) { back.disabled = false; tell(err.constructor.name === 'OpError' ? err.message : 'مش قادر أرد المبلغ دلوقتي'); }
+          catch (err) { back.disabled = false; tell(why(err, 'مش قادر أرد المبلغ دلوقتي')); }
         };
       });
       on('[data-gps]', (e) => {
@@ -4337,7 +4343,7 @@
     else render(valid ? start : landing(session));
   });
 </script>
-<script type="module" src="dafq-ui.js?v=629393f61049"></script>
-<script type="module" src="picker.js?v=629393f61049"></script>
+<script type="module" src="dafq-ui.js?v=05df65c7b266"></script>
+<script type="module" src="picker.js?v=05df65c7b266"></script>
 </body>
 </html>

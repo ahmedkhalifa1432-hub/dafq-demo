@@ -1,7 +1,7 @@
 // «متابعة الزيارات» وإضافات «أداء المناديب»
-import { followUp, realPayments, PERIODS } from './visits.js?v=629393f61049';
-import { RESULTS, REASONS } from './rating.js?v=629393f61049';
-import { toCSV } from './reports.js?v=629393f61049';
+import { followUp, realPayments, PERIODS } from './visits.js?v=05df65c7b266';
+import { RESULTS, REASONS } from './rating.js?v=05df65c7b266';
+import { toCSV } from './reports.js?v=05df65c7b266';
 
 const TONE = { paid: 'excellent', promise: 'late', refused: 'bad', absent: 'good', other: 'good' };
 const map = (v) => `<a target="_blank" rel="noopener" href="https://maps.google.com/?q=${Number(v.lat)},${Number(v.lng)}">المكان</a>`;

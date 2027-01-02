@@ -1,5 +1,5 @@
 // ملخص عقد واحد من أقساطه: بيحسب الإجماليات من الأقساط نفسها، مش من رقم محفوظ
-import { installmentStatus } from './installments.js?v=629393f61049';
+import { installmentStatus } from './installments.js?v=05df65c7b266';
 
 export function contractSummary(contract, installments, todayStr) {
   const mine = installments

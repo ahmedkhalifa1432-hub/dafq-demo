@@ -1,6 +1,6 @@
 // أساس رسائل SMS: بنفتح تطبيق الرسائل بالنص جاهز، والإرسال بيتم بإيد المستخدم.
 // مزود الإرسال التلقائي مقفول لحد ما يتعمل سيرفر وسيط واسم مرسل مسجل.
-import { toWhatsAppNumber } from './whatsapp.js?v=629393f61049';
+import { toWhatsAppNumber } from './whatsapp.js?v=05df65c7b266';
 
 export const SMS_PROVIDER = null;
 

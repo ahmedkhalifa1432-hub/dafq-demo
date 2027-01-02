@@ -1,13 +1,13 @@
 // كل كتابات التطبيق تمر من هنا. العملية المركبة داخل runTransaction أو writeBatch واحد، والقواعد هي الحكم الأخير.
 const CONTACT = ['phone', 'email', 'address', 'mapsUrl'];
 
-import { maxLockDate } from './accounting-control.js?v=629393f61049';
-import { monthEnd } from './accounting-book.js?v=629393f61049';
-import { accumulatedDepreciation } from './fixed-assets.js?v=629393f61049';
-import { shiftMonths, nextDue } from './contract-tools.js?v=629393f61049';
-import { money as fmtMoney } from './money.js?v=629393f61049';
-import { findDuplicate, nextSku, normName } from './products.js?v=629393f61049';
-import { clean } from './safe.js?v=629393f61049';
+import { maxLockDate } from './accounting-control.js?v=05df65c7b266';
+import { monthEnd } from './accounting-book.js?v=05df65c7b266';
+import { accumulatedDepreciation } from './fixed-assets.js?v=05df65c7b266';
+import { shiftMonths, nextDue } from './contract-tools.js?v=05df65c7b266';
+import { money as fmtMoney } from './money.js?v=05df65c7b266';
+import { findDuplicate, nextSku, normName } from './products.js?v=05df65c7b266';
+import { clean } from './safe.js?v=05df65c7b266';
 export class OpError extends Error {}
 const fail = (m) => { throw new OpError(m); };
 

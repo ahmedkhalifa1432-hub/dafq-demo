@@ -1,5 +1,5 @@
 // الأصول الثابتة: صفحة واحدة، إضافة كاش أو آجل، تفاصيل، بيع أو استغناء
-import { validateAsset, monthlyDepreciation, accumulatedDepreciation } from './fixed-assets.js?v=629393f61049';
+import { validateAsset, monthlyDepreciation, accumulatedDepreciation } from './fixed-assets.js?v=05df65c7b266';
 
 export function createAssets(ctx) {
   const { viewEl, popup, fmt, hx, todayStr, session } = ctx;

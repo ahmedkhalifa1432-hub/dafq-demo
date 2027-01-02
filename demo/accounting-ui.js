@@ -1,9 +1,9 @@
 // الحسابات: الملخص، دليل الحسابات، قيود اليومية، الفترات والإقفال، المطابقات، الإعدادات
-import { pageHead } from './page-head.js?v=629393f61049';
-import { both, chips, onChips, empty, dm, dmy, sum, short, piastres, printTable } from './ui-kit.js?v=629393f61049';
-import { maxLockDate } from './accounting-control.js?v=629393f61049';
-import { NAMES, nm, GROUPS, sideOf, balances, profitOf, within, monthEnd, addMonths, monthName, periodOf, change, toCsv } from './accounting-book.js?v=629393f61049';
-import { createReports } from './accounting-reports.js?v=629393f61049';
+import { pageHead } from './page-head.js?v=05df65c7b266';
+import { both, chips, onChips, empty, dm, dmy, sum, short, piastres, printTable } from './ui-kit.js?v=05df65c7b266';
+import { maxLockDate } from './accounting-control.js?v=05df65c7b266';
+import { NAMES, nm, GROUPS, sideOf, balances, profitOf, within, monthEnd, addMonths, monthName, periodOf, change, toCsv } from './accounting-book.js?v=05df65c7b266';
+import { createReports } from './accounting-reports.js?v=05df65c7b266';
 
 const MANUAL = ['1500', '1550', '2000', '2200', '2210', '2300', '3000', '4000', '4050', '4100', '4200', '4300', '5000', '5100', '5200', '5300', '5400'];
 const DOC_PAGE = { 'عقد': 'sales.invoices', 'تحصيل': 'sales.installments', 'عكس تحصيل': 'sales.installments', 'فاتورة شراء': 'purchases.direct', 'دفعة مورد': 'purchases.payments',

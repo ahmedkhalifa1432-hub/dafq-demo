@@ -1,8 +1,8 @@
 // الإضافات: نصوص واتساب للإيصال والكشف، قراءة ملفات Excel المحفوظة CSV، وأسماء مجموعات النسخة الاحتياطية.
 // كله دوال من غير Firebase عشان تتختبر لوحدها.
-import { money } from './money.js?v=629393f61049';
-import { validateClient, normalizePhone } from './clients.js?v=629393f61049';
-import { validateProduct, findDuplicate } from './products.js?v=629393f61049';
+import { money } from './money.js?v=05df65c7b266';
+import { validateClient, normalizePhone } from './clients.js?v=05df65c7b266';
+import { validateProduct, findDuplicate } from './products.js?v=05df65c7b266';
 
 export const DEFAULT_REMINDER = 'السلام عليكم {الاسم}، بنفكرك بقسطك {المبلغ} المستحق بتاريخ {التاريخ}. شكراً لتعاملك مع {الشركة}.';
 
