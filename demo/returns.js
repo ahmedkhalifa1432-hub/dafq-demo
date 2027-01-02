@@ -1,5 +1,5 @@
 // المرتجعات: مرتجع مبيعات بيرجع المخزون وقيمة للعميل، ومرتجع مشتريات بيخرج من المخزون ويقلل المستحق للمورد
-import { serialState } from './stock.js?v=05df65c7b266';
+import { serialState } from './stock.js?v=311f7f0b9a73';
 
 export function validateSalesReturn({ contractId, productId, warehouseId, qty, serials, trackSerial, serialEvents, refund = 0 }) {
   if (!contractId) throw new Error('اختار العقد');

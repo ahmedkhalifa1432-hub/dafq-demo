@@ -1,6 +1,6 @@
 // الشؤون القانونية: قايمة الملفات، ملف كل قضية، المتابعة، وملف المحامي
-import { STATUSES, PRIORITIES, statusOf, eligibleContracts, newCase, caseUpdate } from './legal.js?v=05df65c7b266';
-import { contractSummary } from './contract-summary.js?v=05df65c7b266';
+import { STATUSES, PRIORITIES, statusOf, eligibleContracts, newCase, caseUpdate } from './legal.js?v=311f7f0b9a73';
+import { contractSummary } from './contract-summary.js?v=311f7f0b9a73';
 
 const PHONE = '(max-width: 900px)';
 const TABS = [['all', 'الكل'], ['due', 'مستحق متابعة'], ['open', 'مفتوح'], ['court', 'بالمحكمة'], ['judgment', 'صدر حكم'], ['settlement', 'تسوية'], ['closed', 'مغلق']];

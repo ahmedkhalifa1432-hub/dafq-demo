@@ -448,8 +448,8 @@
 
 </style>
 <script>(function(){var t;try{t=localStorage.getItem('sky-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t;try{localStorage.setItem('sky-theme',t)}catch(e){}})();</script>
-<link rel="stylesheet" href="dafq-tokens.css?v=05df65c7b266">
-<link rel="stylesheet" href="dafq-app.css?v=05df65c7b266">
+<link rel="stylesheet" href="dafq-tokens.css?v=311f7f0b9a73">
+<link rel="stylesheet" href="dafq-app.css?v=311f7f0b9a73">
 </head>
 <body>
 <div id="print-head" aria-hidden="true"></div>
@@ -497,67 +497,67 @@
 
 
 <script type="module">
-  import { initializeApp, deleteApp } from './demo-firebase.js?v=05df65c7b266';
-  import { getAuth, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword, initializeAuth, inMemoryPersistence, createUserWithEmailAndPassword } from './demo-firebase.js?v=05df65c7b266';
-  import { firebaseConfig } from './firebase-config.js?v=05df65c7b266';
-  import { getFirestore, collection, doc, getDoc as rawGetDoc, setDoc, getDocs as rawGetDocs, query, where, addDoc, writeBatch, updateDoc, deleteDoc, serverTimestamp, runTransaction, increment } from './demo-firebase.js?v=05df65c7b266';
-  import { NAV, flatItems, findLabel } from './nav.js?v=05df65c7b266';
-  import { pageHead, setPage } from './page-head.js?v=05df65c7b266';
-  import { ask, askDelete, askText, tell } from './dialogs.js?v=05df65c7b266';
-  import { parseContractForm, egp } from './contract-form.js?v=05df65c7b266';
-  import { money as fmtMoney } from './money.js?v=05df65c7b266';
-  import { DEFAULT_REMINDER, receiptText, statementText, parseCsv, planImport, IMPORT_COLUMNS, BACKUP_COLLECTIONS } from './extras.js?v=05df65c7b266';
-  import { installmentStatus, applyPayment } from './installments.js?v=05df65c7b266';
-  import { createState, setAmount, resetState, total as sumState, setDate } from './schedule-edit.js?v=05df65c7b266';
-  import { buildDates } from './calc.js?v=05df65c7b266';
-  import { contractSummary } from './contract-summary.js?v=05df65c7b266';
-  import { subState, usageOf, limitsOf, monthlyPrice, canAddContract, PLANS, ADDONS } from './subscription.js?v=05df65c7b266';
-  import { dashboardStats, collectionPeriod, portfolio, addDays } from './dashboard.js?v=05df65c7b266';
-  import { createData } from './data.js?v=05df65c7b266';
-  import { createOps, contractPayload, cairoDate, VOUCHER_ACCOUNTS, saleReturnMath, shareRows, OpError } from './ops.js?v=05df65c7b266';
-  import { loadSession, sessionOf } from './session.js?v=05df65c7b266';
-  import { createHider, landing, TEMPLATES, applyTemplate, permsOf } from './access.js?v=05df65c7b266';
-  import { createTeamScreens } from './team-ui.js?v=05df65c7b266';
-  import { loginName, isInternal } from './account.js?v=05df65c7b266';
+  import { initializeApp, deleteApp } from './demo-firebase.js?v=311f7f0b9a73';
+  import { getAuth, onAuthStateChanged, signOut, sendEmailVerification, sendPasswordResetEmail, EmailAuthProvider, reauthenticateWithCredential, updatePassword, initializeAuth, inMemoryPersistence, createUserWithEmailAndPassword } from './demo-firebase.js?v=311f7f0b9a73';
+  import { firebaseConfig } from './firebase-config.js?v=311f7f0b9a73';
+  import { getFirestore, collection, doc, getDoc as rawGetDoc, setDoc, getDocs as rawGetDocs, query, where, addDoc, writeBatch, updateDoc, deleteDoc, serverTimestamp, runTransaction, increment } from './demo-firebase.js?v=311f7f0b9a73';
+  import { NAV, flatItems, findLabel } from './nav.js?v=311f7f0b9a73';
+  import { pageHead, setPage } from './page-head.js?v=311f7f0b9a73';
+  import { ask, askDelete, askText, tell } from './dialogs.js?v=311f7f0b9a73';
+  import { parseContractForm, egp } from './contract-form.js?v=311f7f0b9a73';
+  import { money as fmtMoney } from './money.js?v=311f7f0b9a73';
+  import { DEFAULT_REMINDER, receiptText, statementText, parseCsv, planImport, IMPORT_COLUMNS, BACKUP_COLLECTIONS } from './extras.js?v=311f7f0b9a73';
+  import { installmentStatus, applyPayment } from './installments.js?v=311f7f0b9a73';
+  import { createState, setAmount, resetState, total as sumState, setDate } from './schedule-edit.js?v=311f7f0b9a73';
+  import { buildDates } from './calc.js?v=311f7f0b9a73';
+  import { contractSummary } from './contract-summary.js?v=311f7f0b9a73';
+  import { subState, usageOf, limitsOf, monthlyPrice, canAddContract, PLANS, ADDONS } from './subscription.js?v=311f7f0b9a73';
+  import { dashboardStats, collectionPeriod, portfolio, addDays } from './dashboard.js?v=311f7f0b9a73';
+  import { createData } from './data.js?v=311f7f0b9a73';
+  import { createOps, contractPayload, cairoDate, VOUCHER_ACCOUNTS, saleReturnMath, shareRows, OpError } from './ops.js?v=311f7f0b9a73';
+  import { loadSession, sessionOf } from './session.js?v=311f7f0b9a73';
+  import { createHider, landing, TEMPLATES, applyTemplate, permsOf } from './access.js?v=311f7f0b9a73';
+  import { createTeamScreens } from './team-ui.js?v=311f7f0b9a73';
+  import { loginName, isInternal } from './account.js?v=311f7f0b9a73';
   const PREVIEW = 'dafq-preview';
-  import { canOpen, FLAGS, HIDEABLE } from './permissions.js?v=05df65c7b266';
-  import { linkedEntries, ledgerEntries, assetEntries } from './accounting.js?v=05df65c7b266';
-  import { statementRows, statementPeriod } from './statement.js?v=05df65c7b266';
-  import { applyDiscount } from './discount.js?v=05df65c7b266';
-  import { validateClient, normalizePhone, clientRole, openingNet, validateOpening, missingCodes } from './clients.js?v=05df65c7b266';
-  import { STATUSES, PRIORITIES, statusOf, eligibleContracts, caseStats, newCase, caseUpdate } from './legal.js?v=05df65c7b266';
-  import { validateMovement, balance, transferPair, signedQty, parseSerials, validateSerialIssue, serialState, eventTime } from './stock.js?v=05df65c7b266';
-  import { validateSupplier, validatePurchase, validateSupplierPayment, supplierDue , splitDiscount } from './purchases.js?v=05df65c7b266';
-  import { validateAsset, accumulatedDepreciation } from './fixed-assets.js?v=05df65c7b266';
-  import { validateBranch, validateRep } from './company.js?v=05df65c7b266';
-  import { createInvestorScreens } from './investors-ui.js?v=05df65c7b266';
-  import { createRatingScreens } from './rating-ui.js?v=05df65c7b266';
-  import { createRouteScreens, clearRouteCache } from './route-ui.js?v=05df65c7b266';
-  import { createVisitScreens } from './visits-ui.js?v=05df65c7b266';
-  import { prevMonth } from './visits.js?v=05df65c7b266';
-  import { toCSV, validateTemplate, renderTemplate } from './reports.js?v=05df65c7b266';
-  import { whatsAppLink, assertNotLocked } from './whatsapp.js?v=05df65c7b266';
-  import { createFollowUp } from './followup-ui.js?v=05df65c7b266';
-  import { createLegal } from './legal-ui.js?v=05df65c7b266';
-  import { createAssets } from './assets-ui.js?v=05df65c7b266';
-  import { createAccounting } from './accounting-ui.js?v=05df65c7b266';
-  import { createReports } from './reports-ui.js?v=05df65c7b266';
-  import { createFinance } from './finance-ui.js?v=05df65c7b266';
-  import { createStock } from './stock-ui.js?v=05df65c7b266';
-  import { createBuy } from './buy-ui.js?v=05df65c7b266';
-  import { createSales } from './sales-ui.js?v=05df65c7b266';
-  import { liveOnly, DEFAULT_TEMPLATES } from './followup.js?v=05df65c7b266';
-  import { BUCKETS, aging, efficiency, forecast, topClients, repPerformance, ledgerOf, balanceSheet, dayClosing, commissionDue, productProfit } from './analytics.js?v=05df65c7b266';
-  import { priceOptions } from './products.js?v=05df65c7b266';
-  import { promissoryNote, legalContract, installmentReceipts, thermalReceipt, receiptRows, RECEIPT_FILTERS } from './print-docs.js?v=05df65c7b266';
-  import { smsLink, smsParts } from './sms.js?v=05df65c7b266';
-  import { createCatalog } from './catalog.js?v=05df65c7b266';
-  import { assertStockOpen } from './stock-control.js?v=05df65c7b266';
-  import { setLockDate, reconcileCash, COMPANY_TYPES } from './accounting-control.js?v=05df65c7b266';
-  import { validateVoucher, validateExpense, cashLedger, cashBalance, accountBalances, treasuryTotal } from './finance.js?v=05df65c7b266';
-  import { ACCOUNTS, validateEntry, derivedEntries, trialBalance, incomeStatement } from './accounting.js?v=05df65c7b266';
-  import { validateSalesReturn, validatePurchaseReturn } from './returns.js?v=05df65c7b266';
-  import { diffContract, editableFields, closedContract } from './contract-edit.js?v=05df65c7b266';
+  import { canOpen, FLAGS, HIDEABLE } from './permissions.js?v=311f7f0b9a73';
+  import { linkedEntries, ledgerEntries, assetEntries } from './accounting.js?v=311f7f0b9a73';
+  import { statementRows, statementPeriod } from './statement.js?v=311f7f0b9a73';
+  import { applyDiscount } from './discount.js?v=311f7f0b9a73';
+  import { validateClient, normalizePhone, clientRole, openingNet, validateOpening, missingCodes } from './clients.js?v=311f7f0b9a73';
+  import { STATUSES, PRIORITIES, statusOf, eligibleContracts, caseStats, newCase, caseUpdate } from './legal.js?v=311f7f0b9a73';
+  import { validateMovement, balance, transferPair, signedQty, parseSerials, validateSerialIssue, serialState, eventTime } from './stock.js?v=311f7f0b9a73';
+  import { validateSupplier, validatePurchase, validateSupplierPayment, supplierDue , splitDiscount } from './purchases.js?v=311f7f0b9a73';
+  import { validateAsset, accumulatedDepreciation } from './fixed-assets.js?v=311f7f0b9a73';
+  import { validateBranch, validateRep } from './company.js?v=311f7f0b9a73';
+  import { createInvestorScreens } from './investors-ui.js?v=311f7f0b9a73';
+  import { createRatingScreens } from './rating-ui.js?v=311f7f0b9a73';
+  import { createRouteScreens, clearRouteCache } from './route-ui.js?v=311f7f0b9a73';
+  import { createVisitScreens } from './visits-ui.js?v=311f7f0b9a73';
+  import { prevMonth } from './visits.js?v=311f7f0b9a73';
+  import { toCSV, validateTemplate, renderTemplate } from './reports.js?v=311f7f0b9a73';
+  import { whatsAppLink, assertNotLocked } from './whatsapp.js?v=311f7f0b9a73';
+  import { createFollowUp } from './followup-ui.js?v=311f7f0b9a73';
+  import { createLegal } from './legal-ui.js?v=311f7f0b9a73';
+  import { createRequests } from './requests-ui.js?v=311f7f0b9a73';
+  import { createAssets } from './assets-ui.js?v=311f7f0b9a73';
+  import { createAccounting } from './accounting-ui.js?v=311f7f0b9a73';
+  import { createReports } from './reports-ui.js?v=311f7f0b9a73';
+  import { createFinance } from './finance-ui.js?v=311f7f0b9a73';
+  import { createStock } from './stock-ui.js?v=311f7f0b9a73';
+  import { createBuy } from './buy-ui.js?v=311f7f0b9a73';
+  import { createSales } from './sales-ui.js?v=311f7f0b9a73';
+  import { liveOnly, DEFAULT_TEMPLATES } from './followup.js?v=311f7f0b9a73';
+  import { BUCKETS, aging, efficiency, forecast, topClients, repPerformance, ledgerOf, balanceSheet, dayClosing, commissionDue, productProfit } from './analytics.js?v=311f7f0b9a73';
+  import { priceOptions } from './products.js?v=311f7f0b9a73';
+  import { promissoryNote, legalContract, installmentReceipts, thermalReceipt, receiptRows, RECEIPT_FILTERS } from './print-docs.js?v=311f7f0b9a73';
+  import { createCatalog } from './catalog.js?v=311f7f0b9a73';
+  import { assertStockOpen } from './stock-control.js?v=311f7f0b9a73';
+  import { setLockDate, reconcileCash, COMPANY_TYPES } from './accounting-control.js?v=311f7f0b9a73';
+  import { validateVoucher, validateExpense, cashLedger, cashBalance, accountBalances, treasuryTotal } from './finance.js?v=311f7f0b9a73';
+  import { ACCOUNTS, validateEntry, derivedEntries, trialBalance, incomeStatement } from './accounting.js?v=311f7f0b9a73';
+  import { validateSalesReturn, validatePurchaseReturn } from './returns.js?v=311f7f0b9a73';
+  import { diffContract, editableFields, closedContract } from './contract-edit.js?v=311f7f0b9a73';
   const todayStr = () => cairoDate(); // نفس التاريخ المحاسبي اللي بتتسجل بيه العمليات
 
   const app = initializeApp(firebaseConfig);
@@ -703,6 +703,7 @@
     else if (key === 'dashboard') renderDashboard();
     else if (key === 'customers.list') renderClients();
     else if (key === 'customers.legal') renderLegal();
+    else if (key === 'sales.requests') requests().render();
     else if (key === 'customers.rating') rating().renderList();
     else if (key === 'sales.route') routes().renderRoute();
     else if (key === 'sales.visits') visitScreens().renderFollow();
@@ -3085,59 +3086,18 @@
   }
 
 
-  // ===== أساس رسائل SMS (المزود التلقائي مقفول) =====
-  async function renderSmsReminders() {
-    viewEl.innerHTML = '<p class="muted">جاري التحميل...</p>';
-    const [cs, is, cl, cfgSnap] = await Promise.all([
-      repo.snap('contracts'), repo.snap('installments'), repo.snap('clients'), repo.doc('settings', 'main')]);
-    const contracts = new Map(cs.docs.map(d => [d.id, { id: d.id, ...d.data() }]));
-    const clients = new Map(cl.docs.map(d => [d.id, d.data()]));
-    const cfg = cfgSnap.exists() ? cfgSnap.data() : {};
-    const T = {
-      today: cfg.smsDue || 'أهلا {الاسم}، قسطك {المبلغ} مستحق النهارده {التاريخ}. {الشركة}',
-      overdue: cfg.smsOverdue || 'أهلا {الاسم}، قسط {المبلغ} بتاريخ {التاريخ} متأخر. برجاء السداد. {الشركة}',
-    };
-    const today = todayStr(), company = cfg.companyName || 'دفق';
-    const due = is.docs.map(d => ({ id: d.id, ...d.data() }))
-      .map(i => ({ i, c: contracts.get(i.contractId) || {}, st: installmentStatus(i, (contracts.get(i.contractId) || {}).terms || {}, today) }))
-      .filter(x => x.st.status !== 'paid' && x.i.dueDate <= today && x.c.status !== 'cancelled')
-      .sort((a, b) => a.i.dueDate.localeCompare(b.i.dueDate));
-    const esc = (v) => String(v ?? '').replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-    const area = (id, label, text) => `<label>${label}<textarea id="${id}" rows="3" maxlength="300">${esc(text)}</textarea><small class="muted" id="${id}-n"></small></label>`;
+  // ===== رسائل SMS: الأساس جاهز في sms.js، والشاشة مقفولة لحد ما الخدمة تشتغل =====
+  function renderSmsReminders() {
     viewEl.innerHTML = `
-      ${pageHead('رسائل SMS', 'الرسالة بتتفتح في تطبيق الرسائل على موبايلك وإنت بتبعتها بنفسك، وتكلفتها من باقة خطك.')}
-      <div class="info-banner warn-banner"><b>الإرسال التلقائي مقفول حالياً.</b><small>محتاج مزود خدمة واسم مرسل مسجل وسيرفر وسيط. لسه مش متوصل.</small></div>
-      <div class="card-form">${area('sm-today', 'رسالة قسط مستحق النهارده', T.today)}${area('sm-overdue', 'رسالة قسط متأخر', T.overdue)}
-        <small class="muted">المتغيرات المتاحة: {الاسم} {المبلغ} {التاريخ} {الشركة}</small>
-        <div class="actions"><button type="button" class="btn-primary" id="sm-save">حفظ القوالب</button><small class="muted" id="sm-msg"></small></div></div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>العميل</th><th>الموبايل</th><th>المستحق</th><th>التاريخ</th><th></th></tr></thead>
-        <tbody id="sm-body">${due.length ? '' : '<tr><td colspan="5" class="muted">مفيش أقساط مستحقة</td></tr>'}</tbody></table></div>`;
-    const $ = (id) => document.getElementById(id);
-    const draw = () => {
-      if (!due.length) return;
-      $('sm-body').innerHTML = due.map(({ i, c, st }) => {
-        const phone = clients.get(c.clientId)?.phone || '';
-        const msg = renderTemplate(T[i.dueDate < today ? 'overdue' : 'today'], { 'الاسم': c.customerName || '', 'المبلغ': fmt(st.totalDue) + ' ج.م', 'التاريخ': i.dueDate, 'الشركة': company });
-        let link = '';
-        try { link = smsLink(phone, msg); } catch (e) { link = ''; }
-        return `<tr><td>${esc(c.customerName) || '—'}</td><td>${esc(phone) || 'مفيش رقم'}</td><td>${fmt(st.totalDue)}</td><td>${i.dueDate}</td>
-          <td>${link ? `<a class="btn-small" data-sms href="${link}">رسالة (${smsParts(msg)})</a>` : '—'}</td></tr>`;
-      }).join('');
-    };
-    ['today', 'overdue'].forEach(k => {
-      const el = $(`sm-${k}`);
-      el.oninput = () => { $(`sm-${k}-n`).textContent = `${el.value.length} حرف ≈ ${smsParts(el.value)} رسالة (قبل تعويض المتغيرات)`; };
-      el.oninput();
-    });
-    $('sm-save').onclick = async () => {
-      try {
-        const next = { today: validateTemplate($('sm-today').value), overdue: validateTemplate($('sm-overdue').value) };
-        await ops.saveSettings('main', { smsDue: next.today, smsOverdue: next.overdue });
-        Object.assign(T, next); draw(); $('sm-msg').textContent = 'تم الحفظ ✓';
-      } catch (err) { $('sm-msg').textContent = /متغيرات|اكتب/.test(err.message) ? err.message : 'مش قادر أحفظ القوالب'; }
-    };
-    draw();
+      ${pageHead('رسائل SMS')}
+      <div class="soon-card">
+        <div class="soon-badge">قريبًا</div>
+        <h3>رسائل SMS لسه مش شغالة</h3>
+        <p>هتقدر تبعت تذكير بالرسائل النصية للعملاء اللي مش بيستخدموا واتساب. لسه بنجهزها.</p>
+        <p class="muted">لحد ما تشتغل، استخدم تذكيرات الواتساب من شاشة «الأقساط».</p>
+        <button type="button" class="btn-primary" id="soon-go">روح لتذكيرات الواتساب</button>
+      </div>`;
+    document.getElementById('soon-go').onclick = () => render('sales.installments');
   }
 
 
@@ -3510,6 +3470,21 @@
     const installments = is.docs.map(d => ({ id: d.id, ...d.data() }));
     return { clients, contracts, installments };
   }
+
+  // ===== مطلوب للعملاء =====
+  let requestScreen;
+  const requests = () => (requestScreen ||= createRequests({ viewEl, popup, tell, ask, fmt, hx, todayStr, session, repo, ops,
+    waLink: (p, x) => waLink(p, x), phoneOf: (p) => normalizePhone(p),
+    companyName: () => (printCfg.companyName || '').trim(),
+    openPurchase: () => render('purchases.direct'),
+    // «اعمله عقد»: بيفتح فورم عقد جديد والعميل متملّي
+    openContractFor: async (clientId) => {
+      render('sales.invoices', true); renderContractForm();
+      const sel = viewEl.querySelector('#f-clientId');
+      if (!sel) return;
+      for (let n = 0; n < 40 && !sel.querySelector(`option[value="${clientId}"]`); n++) await new Promise((r) => setTimeout(r, 50));
+      if (sel.querySelector(`option[value="${clientId}"]`)) { sel.value = clientId; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+    } }));
 
   // ===== الشؤون القانونية =====
   let legalScreen;
@@ -4343,7 +4318,7 @@
     else render(valid ? start : landing(session));
   });
 </script>
-<script type="module" src="dafq-ui.js?v=05df65c7b266"></script>
-<script type="module" src="picker.js?v=05df65c7b266"></script>
+<script type="module" src="dafq-ui.js?v=311f7f0b9a73"></script>
+<script type="module" src="picker.js?v=311f7f0b9a73"></script>
 </body>
 </html>

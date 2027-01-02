@@ -1,5 +1,5 @@
 // شاشة «الشركاء والمستثمرون»: القايمة، كشف الحساب، السحب، الخروج، تقفيل الشهر. للمدير فقط.
-import { balanceOf, ownerBalance, liveMoves, distributeMonth, statementOf, exitPlan, marginOf, monthProfit, validateInvestor, monthEnd, capitalDays, dueAfter } from './investors.js?v=05df65c7b266';
+import { balanceOf, ownerBalance, liveMoves, distributeMonth, statementOf, exitPlan, marginOf, monthProfit, validateInvestor, monthEnd, capitalDays, dueAfter } from './investors.js?v=311f7f0b9a73';
 
 const KIND = { payout: 'سحب من الأرباح', withdraw: 'سحب من رأس المال', exit: 'خروج' };
 

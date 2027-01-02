@@ -1,5 +1,5 @@
 // تقييم سداد العميل، وقايمة خط سير المندوب. حسابات بس، من غير DOM ولا قاعدة بيانات
-import { contractSummary } from './contract-summary.js?v=05df65c7b266';
+import { contractSummary } from './contract-summary.js?v=311f7f0b9a73';
 
 const DAY = 86400000;
 const t = (s) => Date.parse(s + 'T00:00:00Z');

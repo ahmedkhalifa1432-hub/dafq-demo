@@ -1,5 +1,5 @@
 // تحسينات عرض فقط: الشريط العلوي، الجداول، التنبيهات، وتفضيل الثيم لكل مستخدم. مفيش أي لمس للبيانات أو Firebase
-import { flatItems } from './nav.js?v=05df65c7b266';
+import { flatItems } from './nav.js?v=311f7f0b9a73';
 import './alive.js';
 const $ = (s) => document.querySelector(s);
 const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
@@ -75,7 +75,7 @@ arrange();
 const SIZE = 10;
 function enhance(table) {
   const body = table.tBodies[0];
-  if (!table.tHead || !body || table.dataset.ui || table.classList.contains('st-table') || table.classList.contains('ac-table')) return; // كشف الحساب: كل السطور وبترتيبها
+  if (!table.tHead || !body || table.dataset.ui || table.classList.contains('st-table') || table.classList.contains('ac-table') || table.classList.contains('rq-tbl')) return; // كشف الحساب وشاشة الطلبات: كروتهم الخاصة
   table.dataset.ui = 1;
   const heads = [...table.tHead.rows[0].cells];
   const label = () => [...body.rows].forEach(r => [...r.cells].forEach((td, i) => { td.dataset.label = td.colSpan > 1 ? '' : (heads[i]?.textContent.trim() || ''); }));

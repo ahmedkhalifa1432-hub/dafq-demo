@@ -1,11 +1,11 @@
 // لوحة مالك النظام: الشركات والاشتراكات والباقات والمدفوعات.
 // بتقرا وتكتب مستند الشركة ومؤشر المستخدم بس — مفيش وصول لبيانات عملاء أي شركة.
-import { initializeApp, deleteApp } from './demo-firebase.js?v=05df65c7b266';
-import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, deleteUser, initializeAuth, inMemoryPersistence } from './demo-firebase.js?v=05df65c7b266';
-import { getFirestore, doc, getDoc, getDocs, collection, writeBatch, updateDoc, serverTimestamp } from './demo-firebase.js?v=05df65c7b266';
-import { firebaseConfig } from './firebase-config.js?v=05df65c7b266';
-import { PLANS, ADDONS, GRACE_DAYS, subState, limitsOf, monthlyPrice, addDays } from './subscription.js?v=05df65c7b266';
-import { money as fmtMoney } from './money.js?v=05df65c7b266';
+import { initializeApp, deleteApp } from './demo-firebase.js?v=311f7f0b9a73';
+import { getAuth, onAuthStateChanged, signOut, signInWithEmailAndPassword, createUserWithEmailAndPassword, deleteUser, initializeAuth, inMemoryPersistence } from './demo-firebase.js?v=311f7f0b9a73';
+import { getFirestore, doc, getDoc, getDocs, collection, writeBatch, updateDoc, serverTimestamp } from './demo-firebase.js?v=311f7f0b9a73';
+import { firebaseConfig } from './firebase-config.js?v=311f7f0b9a73';
+import { PLANS, ADDONS, GRACE_DAYS, subState, limitsOf, monthlyPrice, addDays } from './subscription.js?v=311f7f0b9a73';
+import { money as fmtMoney } from './money.js?v=311f7f0b9a73';
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);

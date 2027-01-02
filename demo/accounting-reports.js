@@ -1,6 +1,6 @@
 // التقارير المحاسبية: معرض أسئلة، وكل تقرير في صفحته بطباعة و Excel وواتساب
-import { empty, chips, onChips, dm, dmy, sum } from './ui-kit.js?v=05df65c7b266';
-import { NAMES, nm, GROUPS, sideOf, balances, profitOf, within, periodOf, change, cashFlow, toCsv } from './accounting-book.js?v=05df65c7b266';
+import { empty, chips, onChips, dm, dmy, sum } from './ui-kit.js?v=311f7f0b9a73';
+import { NAMES, nm, GROUPS, sideOf, balances, profitOf, within, periodOf, change, cashFlow, toCsv } from './accounting-book.js?v=311f7f0b9a73';
 
 const GALLERY = [
   ['كسبت ولا خسرت؟', [['income', 'قائمة الدخل', 'المبيعات ناقص التكلفة والمصاريف']]],

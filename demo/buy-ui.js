@@ -1,10 +1,10 @@
 // المشتريات والموردين: القوايم وفاتورة الشراء ودفعات الموردين ومرتجعات المشتريات
-import { balance, parseSerials } from './stock.js?v=05df65c7b266';
-import { validateSupplier, validatePurchase, validateSupplierPayment, supplierDue, splitDiscount } from './purchases.js?v=05df65c7b266';
-import { validatePurchaseReturn } from './returns.js?v=05df65c7b266';
-import { tafqeet } from './print-docs.js?v=05df65c7b266';
-import { pageHead } from './page-head.js?v=05df65c7b266';
-import { short, dmy, sum, norm, piastres, chips, onChips, kpis, empty, both, findBox, finder, printTable } from './ui-kit.js?v=05df65c7b266';
+import { balance, parseSerials } from './stock.js?v=311f7f0b9a73';
+import { validateSupplier, validatePurchase, validateSupplierPayment, supplierDue, splitDiscount } from './purchases.js?v=311f7f0b9a73';
+import { validatePurchaseReturn } from './returns.js?v=311f7f0b9a73';
+import { tafqeet } from './print-docs.js?v=311f7f0b9a73';
+import { pageHead } from './page-head.js?v=311f7f0b9a73';
+import { short, dmy, sum, norm, piastres, chips, onChips, kpis, empty, both, findBox, finder, printTable } from './ui-kit.js?v=311f7f0b9a73';
 
 const METHODS = { cash: 'نقدي', bank: 'تحويل بنكي', wallet: 'محفظة', other: 'أخرى' };
 

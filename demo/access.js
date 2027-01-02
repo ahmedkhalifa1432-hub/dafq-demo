@@ -1,6 +1,6 @@
 // كل اللي بيظهر للموظف ليه مفتاح هنا. المفاتيح اللي ليها flag بتتمنع كمان في firestore.rules،
 // والباقي إخفاء من العرض بس.
-import { canOpen } from './permissions.js?v=05df65c7b266';
+import { canOpen } from './permissions.js?v=311f7f0b9a73';
 
 // أنواع الإخفاء: css = محددات، kpi = عنوان كارت، kv = عنوان سطر، col = عنوان عمود،
 // btn = نص زرار، panel = عنوان قسم. من غير أي نوع = الشاشة نفسها بتراعيه (بيانات).
@@ -45,6 +45,9 @@ export const PAGES = [
     act('lg.follow', 'متابعة الملفات', { css: ['[data-case]'] }),
   ] },
   { key: 'customers.rating', label: 'تقييم العملاء', flag: 'canViewRating', items: [] },
+  { key: 'sales.requests', label: 'مطلوب للعملاء', items: [
+    act('canApproveRequests', 'اعتماد ورفض الطلبات اللي بيسجلها غيره', { flag: 'canApproveRequests' }),
+  ] },
   { key: 'reports.main', label: 'التقارير (من غير تكلفة أو ربح)', flag: 'canViewReports', also: ['reports.aging', 'reports.forecast', 'reports.clients', 'reports.exports'], items: [] },
   { key: 'sales.installments', label: 'الأقساط', items: [
     see('in.kpis', 'كروت الإجماليات', { css: ['.kpis5', '.fu-kpis'] }),

@@ -1,6 +1,6 @@
 // متابعة الأقساط ورسائل الواتساب: تجميع وصياغة بدون DOM عشان نختبرها. المبالغ بالقروش.
-import { installmentStatus } from './installments.js?v=05df65c7b266';
-import { addDays } from './dashboard.js?v=05df65c7b266';
+import { installmentStatus } from './installments.js?v=311f7f0b9a73';
+import { addDays } from './dashboard.js?v=311f7f0b9a73';
 
 export const DEFAULT_TEMPLATES = {
   late: 'السلام عليكم {الاسم} 👋\nعليك {العدد} متأخرة بإجمالي {المبلغ} من تاريخ {التاريخ}.\nتقدر تشوف حسابك من هنا:\n{الرابط}\nشكراً لتعاملك مع {الشركة}.',

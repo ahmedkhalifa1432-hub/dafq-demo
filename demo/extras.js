@@ -1,8 +1,8 @@
 // الإضافات: نصوص واتساب للإيصال والكشف، قراءة ملفات Excel المحفوظة CSV، وأسماء مجموعات النسخة الاحتياطية.
 // كله دوال من غير Firebase عشان تتختبر لوحدها.
-import { money } from './money.js?v=05df65c7b266';
-import { validateClient, normalizePhone } from './clients.js?v=05df65c7b266';
-import { validateProduct, findDuplicate } from './products.js?v=05df65c7b266';
+import { money } from './money.js?v=311f7f0b9a73';
+import { validateClient, normalizePhone } from './clients.js?v=311f7f0b9a73';
+import { validateProduct, findDuplicate } from './products.js?v=311f7f0b9a73';
 
 export const DEFAULT_REMINDER = 'السلام عليكم {الاسم}، بنفكرك بقسطك {المبلغ} المستحق بتاريخ {التاريخ}. شكراً لتعاملك مع {الشركة}.';
 
@@ -98,5 +98,5 @@ export const BACKUP_COLLECTIONS = [
   'purchaseInvoices', 'purchases', 'vouchers', 'expenses', 'supplierPayments', 'purchaseReturns', 'purchaseReturnTotals', 'fixedAssets',
   'clientOpeningBalances', 'investors', 'investorMoves', 'investorMonths', 'investorRequests', 'investorProofs', 'visits', 'reminders', 'assetDisposals', 'reversals', 'journalEntries', 'clientCodes', 'clients', 'suppliers', 'legalCases', 'products', 'categories', 'brands',
   'productCosts', 'warehouses', 'branches', 'reps', 'partners', 'cashAccounts', 'settings', 'calendar', 'calendarAmendments', 'inventory',
-  'purchaseDrafts', 'supplierPaymentDrafts', 'voucherDrafts', 'pendingExpenses', 'returnDrafts', 'periodLog', 'supplierAdjustments', 'reconciliations', 'journalDrafts', 'shares', 'attachments', 'commissions',
+  'purchaseDrafts', 'supplierPaymentDrafts', 'voucherDrafts', 'pendingExpenses', 'returnDrafts', 'periodLog', 'supplierAdjustments', 'reconciliations', 'journalDrafts', 'shares', 'attachments', 'commissions', 'itemRequests',
 ];

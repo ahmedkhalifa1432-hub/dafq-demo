@@ -1,8 +1,8 @@
 // المخازن والمخزون: المخازن، الرصيد الافتتاحي، الصرف، المطابقة، التسويات، الجرد، التحويل، قفل المخزن، تتبع القطع
-import { balance, parseSerials, serialState, eventTime } from './stock.js?v=05df65c7b266';
-import { assertStockOpen } from './stock-control.js?v=05df65c7b266';
-import { pageHead } from './page-head.js?v=05df65c7b266';
-import { short, dm, dmy, sum, norm, piastres, chips, onChips, kpis, empty, both, findBox, finder as find, printTable } from './ui-kit.js?v=05df65c7b266';
+import { balance, parseSerials, serialState, eventTime } from './stock.js?v=311f7f0b9a73';
+import { assertStockOpen } from './stock-control.js?v=311f7f0b9a73';
+import { pageHead } from './page-head.js?v=311f7f0b9a73';
+import { short, dm, dmy, sum, norm, piastres, chips, onChips, kpis, empty, both, findBox, finder as find, printTable } from './ui-kit.js?v=311f7f0b9a73';
 
 export function createStock(ctx) {
   const { viewEl, fmt, hx, todayStr, repo, ops, popup, session } = ctx;

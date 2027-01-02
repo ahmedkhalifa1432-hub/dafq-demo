@@ -7,6 +7,7 @@ export const NAV = [
     { key: 'customers.rating', label: 'تقييم العملاء' },
   ]},
   { key: 'sales', label: 'المبيعات', icon: 'receipt', children: [
+    { key: 'sales.requests', label: 'مطلوب للعملاء' },
     { key: 'sales.invoices', label: 'العقود (الفواتير)' },
     { key: 'sales.installments', label: 'الأقساط' },
     { key: 'sales.mine', label: 'حسابي وتحصيلاتي' },

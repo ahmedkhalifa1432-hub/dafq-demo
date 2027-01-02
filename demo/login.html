@@ -16,7 +16,7 @@
   if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
   document.documentElement.dataset.theme=t;try{localStorage.setItem('sky-theme',t)}catch(e){}})();
 </script>
-<link rel="stylesheet" href="dafq-tokens.css?v=05df65c7b266">
+<link rel="stylesheet" href="dafq-tokens.css?v=311f7f0b9a73">
 <style>
   *{box-sizing:border-box} body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);min-height:100vh;min-height:100dvh}
   .shell{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh;min-height:100dvh}
@@ -151,11 +151,11 @@
   })();
 </script>
 <script type="module">
-  import { initializeApp } from './demo-firebase.js?v=05df65c7b266';
-  import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, setPersistence, browserLocalPersistence, browserSessionPersistence } from './demo-firebase.js?v=05df65c7b266';
-  import { firebaseConfig } from './firebase-config.js?v=05df65c7b266';
-  import { validateLogin } from './auth-validate.js?v=05df65c7b266';
-  import { toEmail, isUsername } from './account.js?v=05df65c7b266';
+  import { initializeApp } from './demo-firebase.js?v=311f7f0b9a73';
+  import { getAuth, signInWithEmailAndPassword, sendPasswordResetEmail, setPersistence, browserLocalPersistence, browserSessionPersistence } from './demo-firebase.js?v=311f7f0b9a73';
+  import { firebaseConfig } from './firebase-config.js?v=311f7f0b9a73';
+  import { validateLogin } from './auth-validate.js?v=311f7f0b9a73';
+  import { toEmail, isUsername } from './account.js?v=311f7f0b9a73';
 
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);

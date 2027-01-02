@@ -1,5 +1,5 @@
 // خط سير المندوب وتسجيل الزيارات. من غير نت: آخر خط سير محفوظ، والزيارات تستنى لحد ما النت يرجع
-import { routeList, distanceKm, RESULTS, REASONS } from './rating.js?v=05df65c7b266';
+import { routeList, distanceKm, RESULTS, REASONS } from './rating.js?v=311f7f0b9a73';
 
 const store = {
   get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },

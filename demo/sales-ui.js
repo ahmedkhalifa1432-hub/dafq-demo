@@ -1,10 +1,10 @@
 // المبيعات: البيع الكاش، ومرتجعات المبيعات ومرتجع جديد
-import { balance, parseSerials } from './stock.js?v=05df65c7b266';
-import { applyDiscount } from './discount.js?v=05df65c7b266';
-import { priceOptions } from './products.js?v=05df65c7b266';
-import { saleReturnMath } from './ops.js?v=05df65c7b266';
-import { pageHead } from './page-head.js?v=05df65c7b266';
-import { short, dm, dmy, sum, norm, piastres, chips, onChips, kpis, empty, both, findBox, finder, printTable } from './ui-kit.js?v=05df65c7b266';
+import { balance, parseSerials } from './stock.js?v=311f7f0b9a73';
+import { applyDiscount } from './discount.js?v=311f7f0b9a73';
+import { priceOptions } from './products.js?v=311f7f0b9a73';
+import { saleReturnMath } from './ops.js?v=311f7f0b9a73';
+import { pageHead } from './page-head.js?v=311f7f0b9a73';
+import { short, dm, dmy, sum, norm, piastres, chips, onChips, kpis, empty, both, findBox, finder, printTable } from './ui-kit.js?v=311f7f0b9a73';
 
 const cashNet = (r) => r.amount - (r.returnedAmount || 0);
 

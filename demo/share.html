@@ -35,9 +35,9 @@
 <body>
 <main id="out"><div class="card">جاري التحميل...</div></main>
 <script type="module">
-  import { initializeApp } from './demo-firebase.js?v=05df65c7b266';
-  import { getFirestore, doc, getDoc } from './demo-firebase.js?v=05df65c7b266';
-  import { firebaseConfig } from './firebase-config.js?v=05df65c7b266';
+  import { initializeApp } from './demo-firebase.js?v=311f7f0b9a73';
+  import { getFirestore, doc, getDoc } from './demo-firebase.js?v=311f7f0b9a73';
+  import { firebaseConfig } from './firebase-config.js?v=311f7f0b9a73';
   const out = document.getElementById('out');
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const money = (v) => (Number(v || 0) / 100).toLocaleString('en-US', { maximumFractionDigits: 2, minimumFractionDigits: Number(v || 0) % 100 ? 2 : 0 });

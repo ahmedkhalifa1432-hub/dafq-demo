@@ -1,5 +1,5 @@
 // حالة القسط والتحصيل، كلها بالقروش وبدون DOM عشان نختبرها
-import { calcFine } from './calc.js?v=05df65c7b266';
+import { calcFine } from './calc.js?v=311f7f0b9a73';
 
 const DAY = 86400000;
 const dayOf = (s) => Date.UTC(...s.split('-').map((x, i) => (i === 1 ? Number(x) - 1 : Number(x))));

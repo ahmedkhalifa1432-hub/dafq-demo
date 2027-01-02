@@ -1,13 +1,13 @@
 // كل كتابات التطبيق تمر من هنا. العملية المركبة داخل runTransaction أو writeBatch واحد، والقواعد هي الحكم الأخير.
 const CONTACT = ['phone', 'email', 'address', 'mapsUrl'];
 
-import { maxLockDate } from './accounting-control.js?v=05df65c7b266';
-import { monthEnd } from './accounting-book.js?v=05df65c7b266';
-import { accumulatedDepreciation } from './fixed-assets.js?v=05df65c7b266';
-import { shiftMonths, nextDue } from './contract-tools.js?v=05df65c7b266';
-import { money as fmtMoney } from './money.js?v=05df65c7b266';
-import { findDuplicate, nextSku, normName } from './products.js?v=05df65c7b266';
-import { clean } from './safe.js?v=05df65c7b266';
+import { maxLockDate } from './accounting-control.js?v=311f7f0b9a73';
+import { monthEnd } from './accounting-book.js?v=311f7f0b9a73';
+import { accumulatedDepreciation } from './fixed-assets.js?v=311f7f0b9a73';
+import { shiftMonths, nextDue } from './contract-tools.js?v=311f7f0b9a73';
+import { money as fmtMoney } from './money.js?v=311f7f0b9a73';
+import { findDuplicate, nextSku, normName } from './products.js?v=311f7f0b9a73';
+import { clean } from './safe.js?v=311f7f0b9a73';
 export class OpError extends Error {}
 const fail = (m) => { throw new OpError(m); };
 
@@ -1590,6 +1590,20 @@ export function createOps(fs, db, session) {
     if (why.length < 3) fail('اكتب سبب إعادة الفتح');
     return changeLock('reopen', month, '', why.slice(0, 200));
   };
+  // ===== مطلوب للعملاء =====
+  // طلب الزبون لصنف مش متوفر. مفيش أي أثر محاسبي هنا — مجرد تسجيل ومتابعة.
+  const addRequest = (data) => fs.setDoc(newRef('itemRequests'), { ...data, createdAt: now(), updatedAt: now() });
+  const updateRequest = (id, data) => fs.updateDoc(ref('itemRequests', id), { ...data, updatedBy: uid, updatedAt: now() });
+  // «اتبعت» معناها إن زرار الواتساب اتداس، مش إن الرسالة وصلت للمورد
+  async function sendToSupplier(ids, supplierId) {
+    const list = [...new Set(ids)].filter(Boolean);
+    if (!list.length) fail('مفيش طلبات متعلّمة');
+    if (list.length > 60) fail('اقسمهم على دفعات أصغر');
+    const b = fs.writeBatch(db), at = now(), date = cairoDate();
+    for (const id of list) b.update(ref('itemRequests', id), { status: 'ordered', supplierId: String(supplierId || ''), sentAt: date, sentBy: uid, updatedBy: uid, updatedAt: at });
+    await b.commit();
+    return list.length;
+  }
   const saveReconciliation = (results) => {
     admin();
     return fs.setDoc(newRef('reconciliations'), { asOf: cairoDate(), results: results.map(({ key, book, real, diff }) => ({ key, book, real, diff })), by: uid, at: now() });
@@ -1711,7 +1725,7 @@ export function createOps(fs, db, session) {
 
   const editContract = (id, patch) => fs.updateDoc(ref('contracts', id), patch);
 
-  const api = { lockPeriod, reopenPeriod, saveReconciliation, deleteUser, moveStaff, createCashAccount, renameCashAccount, setCashAccountActive, deleteCashAccount, addVisit, addReminder, requestInvestor, cancelInvestorRequest, saveInvestorProof, saveInvestor, investorMove, closeInvestorMonth, moveToEnd, rolloverShortfall, redistributeInstallments, shareClient, unshareClient, addAttachment, dropAttachment, settleDiscount, postponeInstallments, createCashSale, returnCashSale, addUser, cancelContract, reverseAsset, disposeAsset, renameAsset, reverseCollection, updateProduct, setProductActive, deleteProduct, saveTag, ensureTag, setTagActive, deleteTag, saveMaster, setMasterActive, deleteMaster, reverseJournal, transferCash, addVoucher, reverseVoucher, addAsset, addJournal, returnSale, addMaster, saveSettings, updateUser, addExpense, savePendingExpense, reverseExpense, reverseSupplierPayment, paySupplier, saveSupplier, setSupplierActive, saveDraft, dropDraft, createPurchase, postInvoice, closeInvoice, returnPurchase, addWarehouse, changeStock, transferStock, approveCost, requestIssue, executeIssue, OpError, openCash, collect, addProduct, approveContract, addClient, updateClient, deleteClient, setLocation, assignClient, addOpening, dropOpening, postOpening, addCase, updateCase,
+  const api = { addRequest, updateRequest, sendToSupplier, lockPeriod, reopenPeriod, saveReconciliation, deleteUser, moveStaff, createCashAccount, renameCashAccount, setCashAccountActive, deleteCashAccount, addVisit, addReminder, requestInvestor, cancelInvestorRequest, saveInvestorProof, saveInvestor, investorMove, closeInvestorMonth, moveToEnd, rolloverShortfall, redistributeInstallments, shareClient, unshareClient, addAttachment, dropAttachment, settleDiscount, postponeInstallments, createCashSale, returnCashSale, addUser, cancelContract, reverseAsset, disposeAsset, renameAsset, reverseCollection, updateProduct, setProductActive, deleteProduct, saveTag, ensureTag, setTagActive, deleteTag, saveMaster, setMasterActive, deleteMaster, reverseJournal, transferCash, addVoucher, reverseVoucher, addAsset, addJournal, returnSale, addMaster, saveSettings, updateUser, addExpense, savePendingExpense, reverseExpense, reverseSupplierPayment, paySupplier, saveSupplier, setSupplierActive, saveDraft, dropDraft, createPurchase, postInvoice, closeInvoice, returnPurchase, addWarehouse, changeStock, transferStock, approveCost, requestIssue, executeIssue, OpError, openCash, collect, addProduct, approveContract, addClient, updateClient, deleteClient, setLocation, assignClient, addOpening, dropOpening, postOpening, addCase, updateCase,
     requestContract, decideRequest, cancelRequest, executeContract, editContract, planCollect, collectSpread, addAdvance, refundAdvance };
 
   const ofContract = async (id) => (await read('contracts', id))?.clientId;
